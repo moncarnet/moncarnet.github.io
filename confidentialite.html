@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="icons/icon192.png">
+<title>Confidentialité Mon Carnet</title>
+<style>
+/* VOICE formal and calm: a privacy notice people must be able to trust and scan
+   IDEA a well-set school notice pinned on a board: one sheet, clear headings, short paragraphs
+   PICTURE a summary table (data, where it goes, how long) right under the title
+   COLOUR white sheet, ink #16205a, one sober blue #1f3fbf for headings and the table head
+   TYPE system sans (Segoe UI) for everything, sizes 34 / 21 / 16 / 14
+   LAYOUT one column up to 760px, table in its own scroller on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1430);--ink:light-dark(#16205a,#e9edff);--soft:light-dark(#566089,#aab3dc);--line:light-dark(#d5e0f1,#2b3568);--blue:light-dark(#1f3fbf,#7c95ff);--panel:light-dark(#f5f8fe,#1a2147)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px max(5vw,16px) 56px}
+h1{font-size:clamp(28px,4vw,34px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+h2{font-size:21px;line-height:1.2;margin:32px 0 8px;color:var(--blue)}
+p,li{margin:0 0 10px}
+ul{padding-left:22px;margin:0 0 10px}
+.meta{color:var(--soft);font-size:14px;margin-bottom:20px}
+.sum{background:var(--panel);border-radius:12px;padding:14px 18px;margin:0 0 8px}
+.scroll{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--blue);color:#fff;font-weight:600}
+code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Politique de confidentialité de Mon Carnet</h1>
+<p class="meta">Extension « Mon Carnet – connexion École Directe » et appli Mon Carnet · mise à jour le 10 décembre 2026</p>
+
+<p class="sum"><b>En bref :</b> l’extension sert seulement à afficher tes notes, tes devoirs, ton emploi du temps et tes messages École Directe dans Mon Carnet. Ton mot de passe est envoyé uniquement à École Directe. Il n’est gardé, chiffré sur ton ordinateur, que si tu coches « Se souvenir de moi ». Aucune donnée n’est vendue, partagée ou envoyée à un serveur de Mon Carnet : il n’y en a pas.</p>
+
+<div class="scroll"><table>
+<thead><tr><th>Donnée</th><th>Où elle va</th><th>Combien de temps</th></tr></thead>
+<tbody>
+<tr><td>Mot de passe École Directe</td><td>Uniquement à École Directe (<code>api.ecoledirecte.com</code>) pour te connecter</td><td>Pas gardé, sauf si tu coches « Se souvenir de moi » : il est alors gardé chiffré sur ton ordinateur, jusqu’à ce que tu te déconnectes ou cliques sur « Ne plus se souvenir de moi »</td></tr>
+<tr><td>Identifiant École Directe</td><td>À École Directe, et gardé sur ton ordinateur pour pré-remplir la connexion</td><td>Jusqu’à ce que tu te déconnectes ou désinstalles l’extension</td></tr>
+<tr><td>Jeton de connexion</td><td>En mémoire dans ton navigateur</td><td>Jusqu’à la fermeture du navigateur ou ta déconnexion</td></tr>
+<tr><td>Code de vérification de l’appareil (après la question de sécurité)</td><td>Sur ton ordinateur, pour ne pas reposer la question</td><td>Jusqu’à ta déconnexion</td></tr>
+<tr><td>Notes, devoirs, emploi du temps, messages</td><td>Lus sur École Directe et donnés seulement à ta page Mon Carnet</td><td>Gardés par Mon Carnet (voir plus bas)</td></tr>
+</tbody>
+</table></div>
+
+<h2>Qui fait Mon Carnet</h2>
+<p>Mon Carnet est une appli faite par un élève pour les élèves de son collège. L’extension n’est <b>pas officielle</b> : elle n’a aucun lien avec École Directe, avec la société qui l’édite, ni avec le collège.</p>
+
+<h2>Ce que fait l’extension</h2>
+<ul>
+<li>Elle te connecte à ton compte École Directe quand tu tapes ton identifiant et ton mot de passe dans sa page de connexion.</li>
+<li>Elle récupère tes notes, tes devoirs, ton emploi du temps et la liste de tes messages, et les donne à la page Mon Carnet que tu as ouverte.</li>
+</ul>
+
+<h2>Ce que l’extension ne fait pas</h2>
+<ul>
+<li>Elle ne vend pas tes données et ne les partage avec personne.</li>
+<li>Elle n’affiche pas de publicité et ne suit pas ce que tu fais sur internet.</li>
+<li>Elle n’envoie rien à un serveur de Mon Carnet : il n’en existe pas.</li>
+<li>Elle ne lit aucune autre page que Mon Carnet, et ne contacte que le serveur d’École Directe.</li>
+</ul>
+
+<h2>Où Mon Carnet garde tes données</h2>
+<p>Tes notes, devoirs, cours et fiches restent <b>dans ton navigateur, sur ton appareil</b>. Le site ne les envoie nulle part : il n’a ni serveur ni base de données. Sur un ordinateur partagé, pense à te déconnecter et à tout effacer.</p>
+<p>Le site est hébergé par GitHub, et ses polices d’écriture viennent de Google Fonts. Comme pour n’importe quel site, ces deux services voient l’adresse IP des visiteurs.</p>
+
+<h2>Effacer tes données</h2>
+<ul>
+<li>Bouton « Se déconnecter » dans l’extension ou dans Mon Carnet : efface le jeton, l’identifiant, le code de vérification et le mot de passe gardé par « Se souvenir de moi ». Dans Mon Carnet, tu peux aussi effacer tes notes en même temps, utile sur un ordinateur partagé.</li>
+<li>Désinstaller l’extension efface tout ce qu’elle gardait sur ton ordinateur.</li>
+<li>Dans Mon Carnet, « Réglages » puis « Tout effacer » efface tes notes, devoirs, cours et fiches.</li>
+</ul>
+
+<h2>Autorisations demandées et pourquoi</h2>
+<ul>
+<li><b>Accès à api.ecoledirecte.com</b> : se connecter à ton compte et lire tes données.</li>
+<li><b>Accès au site Mon Carnet</b> : donner tes données à ton appli.</li>
+<li><b>Stockage</b> : garder ton identifiant, ta connexion et, si tu le demandes, ton mot de passe chiffré.</li>
+<li><b>Cookies, requêtes réseau et règles d’en-têtes</b> : préparer la connexion comme le fait le site École Directe (cookie de sécurité « GTK »).</li>
+</ul>
+
+<h2>Contact</h2>
+<p>Pour toute question, adresse-toi à l’élève qui t’a donné le lien de Mon Carnet.</p>
+<p><a href="./">Retour à Mon Carnet</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon Carnet</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; frame-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Mon Carnet : emploi du temps, notes, devoirs, messages et fiches de révision pour les collégiens.">
+<meta name="theme-color" content="#1f3fbf">
+<link rel="icon" type="image/png" href="icons/icon192.png">
+<link rel="apple-touch-icon" href="icons/icon180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a collégien's own school planner, friendly, clear, fast to use
+   IDEA a French cahier: blue cover with a name label, intercalaire tabs, Seyès paper, red-pen grades, bristol revision cards
+   PICTURE today's classes as a list with big hanging times; revision sheets drawn as lined bristol cards with a highlighter band
+   COLOUR cover blue #1f3fbf, ink #16205a, white paper with Seyès blue lines, red pen #e03131, one highlighter colour per subject
+   TYPE Baloo 2 for titles, Nunito for text, Caveat for the teacher's red pen
+   LAYOUT cover band full width (label left, date right, tabs below); content to 1180px; home = day list 3/5 + side 2/5; phone stacks title, list, extras */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1430);--paper:light-dark(#ffffff,#161c3d);--ink:light-dark(#16205a,#e9edff);--soft:light-dark(#566089,#aab3dc);
+--line:light-dark(#dbe7f7,#222b55);--line2:light-dark(#bcd2f1,#2c376b);--fine:light-dark(#eef4fc,#161d40);
+--cover:light-dark(#1f3fbf,#15237a);--cover2:light-dark(#152f9c,#0e1858);--btn:light-dark(#1f3fbf,#5b78ff);
+--red:light-dark(#e03131,#ff6b6b);--edge:light-dark(#d5e0f1,#2b3568);--panel:light-dark(#f5f8fe,#1b2248)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font,Nunito,system-ui,sans-serif);overflow-x:clip}
+h1,h2,h3{font-family:var(--hfont,"Baloo 2",Nunito,sans-serif);line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,44px)}
+h2{font-size:22px;margin-bottom:6px}
+h3{font-size:19px}
+p{margin:0}
+a{color:var(--btn);font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #7cc7ff;outline-offset:2px}
+.muted{color:var(--soft);font-size:14px}
+.cover{background:var(--cover);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 6px),linear-gradient(160deg,var(--cover),var(--cover2));color:#fff;padding:20px max(5vw,16px) 0}
+.cov-in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+.label{background:light-dark(#fff,#eef1ff);color:#16205a;border:0;border-radius:14px;padding:10px 24px 12px;box-shadow:inset 0 0 0 4px light-dark(#fff,#eef1ff),inset 0 0 0 5.5px #1f3fbf66,0 3px 0 rgba(0,0,0,.18);text-align:left;cursor:pointer;display:grid;width:min(340px,100%);transform:rotate(-1.2deg)}
+.lab-k{font-size:13px;color:#566089;font-weight:700}
+.lab-n{font:700 36px/1 Caveat,cursive;color:#16205a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lab-c{font-size:14px;color:#566089}
+.cov-r{text-align:right;margin-left:auto}
+.today{font:700 21px/1.2 var(--hfont,"Baloo 2",sans-serif)}
+.today::first-letter{text-transform:uppercase}
+.sync{font-size:13px;opacity:.9;display:flex;gap:6px;align-items:center;justify-content:flex-end}
+.sync::before{content:"";width:8px;height:8px;border-radius:50%;background:#ffe14d}
+.sync.on::before{background:#7ee0a1}
+.tabs{max-width:1180px;margin:18px auto 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;padding:10px 16px 12px;border-radius:12px 12px 0 0;background:rgba(255,255,255,.13);color:#fff;text-decoration:none;font-weight:800;border-top:4px solid var(--tc)}
+.tabs a:hover{background:rgba(255,255,255,.22)}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+main{position:relative;padding:26px max(5vw,16px) 56px;min-height:70vh;background-color:var(--bg);background-image:linear-gradient(var(--line2) 1px,transparent 1px),linear-gradient(var(--fine) 1px,transparent 1px),linear-gradient(90deg,var(--fine) 1px,transparent 1px);background-size:100% 32px,100% 8px,32px 100%}
+main::before{content:"";position:absolute;top:0;bottom:0;left:max(calc(5vw - 14px),5px);width:2px;background:var(--red);opacity:.5}
+.wrap{max-width:1180px;margin:0 auto}
+.vh{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.vh p{max-width:62ch;color:var(--soft)}
+.card{background:var(--paper);border:1px solid var(--edge);border-radius:18px;padding:20px;box-shadow:0 2px 0 var(--edge)}
+.demo{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:light-dark(#fff7c2,#3a3410);border:1.5px dashed light-dark(#d9b800,#a08a1a);border-radius:14px;padding:10px 14px;margin-bottom:20px}
+.demo p{flex:1 1 260px}
+.home{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;align-items:start}
+.side{display:grid;gap:20px}
+.day-h{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between}
+.tl{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.tl-i{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:14px}
+.tl-t{font:700 26px/1 var(--hfont,"Baloo 2",sans-serif);padding-top:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl-b{position:relative;border-radius:14px;padding:12px 16px 12px 22px;background:color-mix(in srgb,var(--c) 24%,var(--paper));overflow:hidden}
+.tl-b::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--c)}
+.tl-b b{font-size:18px}
+.tl-b span{display:block;font-size:14px;color:var(--soft)}
+.tl-p{position:absolute;left:0;bottom:0;height:4px;background:var(--ink);opacity:.55}
+.past{opacity:.48}
+.now .tl-b{box-shadow:inset 0 0 0 2.5px var(--c)}
+.tag{display:inline-block;vertical-align:2px;font:800 12px/1 var(--font,Nunito,sans-serif);padding:4px 8px;border-radius:99px;background:var(--red);color:#fff;margin-left:6px;white-space:nowrap}
+.tag.blue{background:var(--btn)}
+.tl-b .tag{display:inline-block;color:#fff;margin:0 0 0 8px}
+.gap{grid-column:2;font-size:14px;color:var(--soft);border:1.5px dashed var(--line2);border-radius:12px;padding:6px 14px}
+.empty{padding:22px;text-align:center;color:var(--soft)}
+.avg{text-align:center}
+.avg-n{position:relative;display:inline-grid;place-items:center;padding:16px 38px 12px;margin:2px 0}
+.avg-n span{font:700 clamp(58px,8vw,78px)/1 Caveat,cursive;color:var(--red);white-space:nowrap}
+.avg-n svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.avg-n path{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:draw .9s .25s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.avg-n path{animation:none;stroke-dashoffset:0}}
+.mini{list-style:none;padding:0;margin:10px 0 12px;display:grid;gap:10px}
+.mini li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.mini .mk{font-size:24px}
+.chip{display:inline-flex;align-items:center;font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 40%,var(--paper));white-space:nowrap;max-width:12em;overflow:hidden;text-overflow:ellipsis}
+.due{font-size:13px;font-weight:800;color:var(--soft);white-space:nowrap}
+.late .due,.due.late{color:var(--red)}
+.days{display:none;gap:6px;flex-wrap:wrap}
+.days button{min-height:44px;min-width:56px;border-radius:12px;border:1.5px solid var(--edge);background:var(--paper);font-weight:800;cursor:pointer}
+.days button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff}
+.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.dcol{background:var(--paper);border:1px solid var(--edge);border-radius:16px;padding:12px}
+.dcol h3{margin:2px 2px 10px;display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.dcol.is-today{box-shadow:inset 0 0 0 2px var(--btn)}
+.ci{display:block;width:100%;text-align:left;border:0;border-radius:12px;padding:8px 10px 8px 16px;margin-bottom:8px;background:color-mix(in srgb,var(--c) 24%,var(--paper));position:relative;cursor:pointer;overflow:hidden}
+.ci::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+.ci:hover{background:color-mix(in srgb,var(--c) 38%,var(--paper))}
+.ci b{display:block;font-size:15px;line-height:1.25}
+.ci small{display:block;font-size:13px;color:var(--soft)}
+.ci .t{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px}
+.form{display:grid;gap:14px;align-content:start}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px}
+.f{display:grid;gap:4px;font-size:14px;font-weight:800;color:var(--soft)}
+input,select,textarea{font-size:16px;min-height:44px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--edge);background:var(--bg);color:var(--ink);width:100%;font-weight:600}
+textarea{min-height:210px;resize:vertical;line-height:1.5;font-weight:400}
+.btn{min-height:44px;padding:10px 18px;border-radius:12px;border:1.5px solid var(--btn);background:var(--btn);color:#fff;font-weight:800;cursor:pointer;white-space:nowrap}
+.btn:hover{filter:brightness(1.1)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--edge)}
+.btn.danger{background:transparent;color:var(--red);border-color:currentColor}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.err{color:var(--red);font-weight:700;font-size:14px}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+.sticky{position:sticky;top:16px}
+.big{font:700 clamp(44px,6vw,60px)/1 Caveat,cursive;color:var(--red);white-space:nowrap}
+.sr{display:grid;grid-template-columns:10.5em minmax(0,1fr) 4.2em;gap:6px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.sr:last-child{border-bottom:0}
+.sr-n{font-weight:800;display:flex;gap:8px;align-items:center;line-height:1.2}
+.sr-n i{width:12px;height:12px;border-radius:4px;background:var(--c);flex:none}
+.sr-g{display:flex;flex-wrap:wrap;gap:2px 8px}
+.mk{border:0;background:none;cursor:pointer;font:700 27px/1 Caveat,cursive;color:var(--red);padding:4px;min-height:40px;white-space:nowrap;border-radius:8px}
+.mk:hover{background:color-mix(in srgb,var(--red) 10%,transparent)}
+.mk small{font-size:17px}
+.mk sup{font:800 11px var(--font,Nunito,sans-serif);color:var(--soft);margin-left:2px}
+.sr-a{font:800 22px/1 var(--hfont,"Baloo 2",sans-serif);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sr-a.low{color:var(--red)}
+.bar{grid-column:1/-1;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c);border-radius:9px}
+.hw{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.hw:last-child{border-bottom:0}
+.ckl{display:grid;place-items:center;width:44px;height:44px;cursor:pointer}
+.ck{appearance:none;-webkit-appearance:none;width:26px;height:26px;min-height:0;padding:0;border:2.5px solid var(--ink);border-radius:8px;margin:0;cursor:pointer;display:grid;place-items:center;background:var(--paper)}
+.ck:checked{background:var(--btn);border-color:var(--btn)}
+.ck:checked::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.hw-t{padding-top:10px;line-height:1.35}
+.hw-t .chip{margin-right:6px;vertical-align:1px}
+.hw.done .hw-x{text-decoration:line-through;color:var(--soft)}
+.hw-r{display:grid;justify-items:end;padding-top:10px;gap:2px}
+.ed{border:0;background:none;color:var(--soft);cursor:pointer;min-height:32px;padding:0 4px;font-size:13px;font-weight:700;text-decoration:underline}
+.grp{margin:18px 0 2px;font-size:20px}
+.grp:first-child{margin-top:0}
+details.done-list summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.fi{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start;margin-bottom:28px}
+.drop{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.drop label.btn{display:inline-flex;align-items:center}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.thumb{display:flex;gap:10px;align-items:center;font-size:14px}
+.thumb img{width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid var(--edge)}
+.mode{font-size:14px;color:var(--soft);background:var(--panel);border-radius:10px;padding:8px 12px}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-3px;margin-right:8px;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.sets{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px;max-height:430px;overflow:auto}
+.sets button{width:100%;text-align:left;border:1.5px solid var(--edge);background:var(--bg);border-radius:12px;padding:10px 14px;cursor:pointer;display:grid;gap:2px}
+.sets button[aria-current=true]{border-color:var(--btn);box-shadow:inset 5px 0 0 var(--btn)}
+.sets b{line-height:1.25}
+.set-h{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:end;justify-content:space-between}
+.badge{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;background:light-dark(#fff1a8,#4a4212);color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px;margin-top:16px;align-items:start}
+.bris{background:var(--paper);border-radius:6px;border:1px solid var(--edge);box-shadow:0 2px 0 var(--edge);overflow:hidden;font-size:16px;line-height:28px}
+.bris header{background:var(--c);color:#16205a;padding:12px 18px 10px;display:flex;justify-content:space-between;gap:10px;align-items:start}
+.bris header h3{font-size:20px;line-height:1.15}
+.bris header span{font:700 20px/1 Caveat,cursive;white-space:nowrap}
+.bd{padding:4px 18px 18px;background-image:linear-gradient(transparent 27px,var(--line) 27px);background-size:100% 28px;background-position:0 4px}
+.bd h4{margin:0;font:800 14px/28px var(--font,Nunito,sans-serif);color:var(--red)}
+.bd ul{margin:0;padding-left:20px}
+.bd dl{margin:0}
+.bd dt{font-weight:800;display:inline}
+.bd dt::after{content:" : "}
+.bd dd{display:inline;margin:0}
+.bd dd::after{content:"";display:block}
+.bd mark{background:color-mix(in srgb,var(--c) 60%,transparent);color:inherit;font-weight:700;padding:1px 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.q summary{cursor:pointer;font-weight:700;list-style:none;padding-left:26px;position:relative}
+.q summary::-webkit-details-marker{display:none}
+.q summary::before{content:"?";position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:var(--btn);color:#fff;font:800 13px/20px var(--font,Nunito,sans-serif);text-align:center}
+.q[open] summary::before{content:"✓";background:#2f9e44}
+.q p{padding-left:26px;color:var(--btn);font-weight:700}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px;align-items:start}
+.sjl{list-style:none;padding:0;margin:6px 0 14px;display:grid;gap:8px}
+.sjl li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center}
+.sw{width:44px;height:44px;border-radius:12px;border:2px solid var(--edge);background:var(--c);cursor:pointer}
+.sjl .ed{min-height:44px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,calc(100% + 40px));background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:14px;display:flex;gap:12px;align-items:center;transition:transform .25s;z-index:20;max-width:calc(100% - 32px);font-weight:700}
+#toast.on{transform:translate(-50%,0)}
+#toast button{background:none;border:1.5px solid currentColor;color:inherit;border-radius:10px;min-height:38px;padding:4px 12px;font-weight:800;cursor:pointer}
+#modal{position:fixed;inset:0;background:rgba(10,14,40,.55);display:grid;place-items:center;padding:16px;z-index:30;overflow:auto}
+.mb{background:var(--paper);border-radius:18px;padding:22px;max-width:460px;width:100%;display:grid;gap:14px;box-shadow:0 10px 40px rgba(0,0,0,.3);max-height:calc(100vh - 32px);overflow:auto}
+.mb.wide{max-width:640px}
+.mb textarea#edTxt{min-height:140px}
+.cov-tools{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.ib{width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer;position:relative;padding:0}
+.ib:hover{background:rgba(255,255,255,.26)}
+.ib svg{width:22px;height:22px}
+.ib.txt{width:auto;display:flex;gap:8px;padding:0 14px;font:800 14px var(--font,Nunito,sans-serif);white-space:nowrap}
+.ib.txt svg{width:18px;height:18px}
+.ib{flex:none}.ib.txt{flex:0 1 auto;min-width:0}#edLbl{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.ib .dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.45);flex:none}
+.ib.on .dot{background:#7ee0a1;box-shadow:0 0 0 2px rgba(126,224,161,.35)}
+.ib.warn .dot{background:#ffe14d;box-shadow:0 0 0 2px rgba(255,225,77,.35)}
+.ib.warn{background:rgba(255,255,255,.24)}
+.ok{color:light-dark(#237a3b,#7ee0a1);font-weight:800}
+.steps code{font-size:14px;background:var(--panel);padding:1px 6px;border-radius:6px}
+.ib .n{position:absolute;top:-5px;right:-5px;min-width:21px;height:21px;border-radius:11px;background:var(--red);color:#fff;font:800 12px/21px var(--font,Nunito,sans-serif);padding:0 5px;box-shadow:0 0 0 2px var(--cover)}
+.remind{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:color-mix(in srgb,var(--red) 9%,var(--paper));border:1.5px solid color-mix(in srgb,var(--red) 50%,transparent);border-radius:14px;padding:10px 14px;margin-bottom:20px}
+.remind svg{width:24px;height:24px;color:var(--red);flex:none}
+.remind p{flex:1 1 240px}
+.seg{display:flex;gap:4px;background:var(--panel);border-radius:12px;padding:4px;flex-wrap:wrap}
+.seg button{flex:1 1 6em;min-height:42px;border:0;border-radius:9px;background:none;font-weight:800;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--btn);color:#fff}
+.tg{display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer;min-height:44px}
+.steps{margin:0;padding-left:22px;display:grid;gap:4px}
+.imp{display:grid;gap:6px}
+.imp label{display:flex;gap:10px;align-items:center;font-weight:700;min-height:40px;cursor:pointer}
+.imp-list{max-height:220px;overflow:auto;border:1px solid var(--edge);border-radius:12px;padding:8px 12px;font-size:14px;display:grid;gap:4px}
+.imp-list div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.vh .row .btn{font-size:15px}
+.tabn{display:inline-block;min-width:20px;height:20px;border-radius:10px;background:var(--red);color:#fff;font:800 12px/20px var(--font,Nunito,sans-serif);text-align:center;padding:0 6px;margin-left:6px;vertical-align:1px}
+.mlist{display:grid;gap:2px}
+.mi{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:0 10px;align-items:baseline;width:100%;text-align:left;border:0;border-radius:12px;padding:10px 12px;background:none;color:var(--ink);cursor:pointer;min-height:44px}
+.mi:hover{background:var(--panel)}
+.mi[aria-current=true]{background:color-mix(in srgb,var(--btn) 14%,var(--paper))}
+.mi i{width:9px;height:9px;border-radius:50%;background:var(--btn);align-self:center}
+.mi.read i{visibility:hidden}
+.mi b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mi.read b{font-weight:600}
+.mi .when{font-size:13px;color:var(--soft);white-space:nowrap}
+.mi .sub{grid-column:2/4;font-size:14px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mhead{display:grid;gap:4px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.mbody{white-space:pre-wrap;line-height:1.6;margin-top:12px;overflow-wrap:anywhere}
+.seg.per{margin:0 0 16px}
+.seg.per button{flex:1 1 8.5em}
+.seg.per small{font-size:12px;opacity:.75;margin-left:2px}
+.sr-a small{display:block;font:800 12px/1.5 var(--font,Nunito,sans-serif)}
+.up{color:light-dark(#237a3b,#7ee0a1)}
+.down{color:var(--red)}
+.goal b{display:block;font:700 40px/1.05 Caveat,cursive;color:var(--red)}
+.goal p{margin-top:4px}
+.fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px}
+.fonts button{text-align:left;border:1.5px solid var(--edge);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer;display:grid;gap:2px;min-height:44px}
+.fonts button[aria-pressed=true]{border-color:var(--btn);box-shadow:inset 0 0 0 1.5px var(--btn)}
+.fonts b{font-size:16px}
+.fonts span{font-size:14px;color:var(--soft)}
+@media print{body.printing .cover,body.printing footer,body.printing .demo,body.printing .remind,body.printing .view:not(#v-fiches),body.printing #v-fiches>:not(#setView),body.printing .set-h .row,body.printing #toast{display:none!important}body.printing main{background:none;padding:0}body.printing main::before{display:none}.bris{break-inside:avoid}}
+.mb textarea{min-height:180px;font-size:14px}
+footer{padding:0 max(5vw,16px) 40px;background:var(--bg)}
+footer p{max-width:1180px;margin:0 auto;font-size:14px;color:var(--soft)}
+@media (max-width:900px){.home,.two,.fi{grid-template-columns:minmax(0,1fr)}.sticky{position:static}}
+@media (max-width:760px){.days{display:flex}.week{grid-template-columns:minmax(0,1fr)}.dcol{display:none}.dcol.sel{display:block}.ci{padding:12px 14px 12px 18px}.ci b{font-size:17px}}
+@media (max-width:600px){.cov-r{text-align:left;margin-left:0}.sync,.cov-tools{justify-content:flex-start}.label{width:100%}.lab-n{font-size:32px}.tl-i{grid-template-columns:3.9em minmax(0,1fr);gap:10px}.tl-t{font-size:22px}.sr{grid-template-columns:minmax(0,1fr) auto}.sr-g{grid-column:1/-1;order:3}.bar{order:4}.card{padding:16px}}
+</style>
+</head>
+<body>
+<header class="cover">
+  <div class="cov-in">
+    <button class="label" id="label" type="button" aria-label="Modifier mon prénom et ma classe"><span class="lab-k" id="labK">Carnet de</span><span class="lab-n" id="labN">Mon carnet</span><span class="lab-c" id="labC"></span></button>
+    <div class="cov-r"><div class="today" id="todayTxt"></div><div class="sync" id="sync">Enregistré sur cet appareil</div>
+      <div class="cov-tools">
+        <button class="ib txt" id="edBtn" type="button" data-act="edMain" title="Importer depuis École Directe"><span class="dot" aria-hidden="true"></span><span id="edLbl">École Directe</span></button>
+        <button class="ib" id="bell" type="button" aria-label="Rappels de devoirs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="n" id="bellN" hidden>0</span></button>
+        <button class="ib" id="themeBtn" type="button" aria-label="Passer en mode sombre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" id="themeIco"></svg></button>
+      </div>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#accueil" data-v="accueil" style="--tc:#ffe14d">Aujourd’hui</a>
+    <a href="#edt" data-v="edt" style="--tc:#7cc7ff">Emploi du temps</a>
+    <a href="#notes" data-v="notes" style="--tc:#ff8fb1">Notes</a>
+    <a href="#devoirs" data-v="devoirs" style="--tc:#7ee0a1">Devoirs</a>
+    <a href="#messages" data-v="messages" style="--tc:#f7a8e0">Messages<span class="tabn" id="msgN" hidden></span></a>
+    <a href="#fiches" data-v="fiches" style="--tc:#ffb066">Fiches de révision</a>
+    <a href="#reglages" data-v="reglages" style="--tc:#c3a6ff">Réglages</a>
+  </nav>
+</header>
+
+<main>
+<div class="wrap">
+  <div class="demo" id="demo" hidden>
+    <p><b>C’est un exemple.</b> Ces cours, notes, devoirs et fiches sont là pour te montrer l’appli. Remplace-les par les tiens.</p>
+    <button class="btn" type="button" data-act="clearDemo">Effacer l’exemple</button>
+    <button class="btn ghost" type="button" data-act="keepDemo">Garder</button>
+  </div>
+  <div class="remind" id="remind" hidden role="status">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+    <p id="remindTxt"></p>
+    <a class="btn" href="#devoirs" style="text-decoration:none">Voir</a>
+    <button class="btn ghost" type="button" data-act="remindOk">OK</button>
+  </div>
+
+  <section class="view" id="v-accueil">
+    <div class="home">
+      <div class="card">
+        <div class="day-h"><h1 id="dayTitle">Aujourd’hui</h1><span class="muted" id="daySub"></span></div>
+        <ol class="tl" id="tl"></ol>
+      </div>
+      <aside class="side">
+        <div class="card avg">
+          <h2>Moyenne générale</h2>
+          <div class="avg-n"><span id="avgN">–</span><svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" vector-effect="non-scaling-stroke" d="M40 18 C80 2 168 6 190 36 C206 62 166 94 100 95 C40 96 6 76 10 50 C13 32 34 18 70 10"/></svg></div>
+          <p class="muted" id="avgSub"></p>
+        </div>
+        <div class="card"><h2>À faire bientôt</h2><ul class="mini" id="homeTodo"></ul><a href="#devoirs">Voir tous les devoirs</a></div>
+        <div class="card"><h2>Dernières notes</h2><ul class="mini" id="homeNotes"></ul><a href="#notes">Voir toutes les notes</a></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="view" id="v-edt" hidden>
+    <div class="vh"><h1>Emploi du temps</h1><div class="row"></div><div class="days" id="dayChips" style="flex-basis:100%"></div></div>
+    <div class="week" id="week"></div>
+    <form class="card form" id="fEdt" novalidate>
+      <h2 id="fEdtT">Ajouter un cours</h2>
+      <div class="fg">
+        <label class="f">Jour<select id="eDay"><option value="0">Lundi</option><option value="1">Mardi</option><option value="2">Mercredi</option><option value="3">Jeudi</option><option value="4">Vendredi</option></select></label>
+        <label class="f">Début<input id="eStart" type="time" value="08:00" required></label>
+        <label class="f">Fin<input id="eEnd" type="time" value="09:00" required></label>
+        <label class="f">Matière<select id="eSubj" class="subjSel"></select></label>
+        <label class="f">Salle<input id="eRoom" type="text" placeholder="ex. S12" maxlength="30"></label>
+      </div>
+      <p class="err" id="eErr"></p>
+      <div class="row"><button class="btn" id="eSave" type="submit">Ajouter le cours</button><button class="btn ghost" id="eCancel" type="button" hidden>Annuler</button><button class="btn danger" id="eDel" type="button" hidden>Supprimer</button></div>
+    </form>
+  </section>
+
+  <section class="view" id="v-notes" hidden>
+    <div class="vh"><h1>Mes notes</h1><div class="row"><span class="muted" id="nAvgL">Moyenne du trimestre</span><span class="big" id="nAvg">–</span></div></div>
+    <div class="seg per" id="perSeg" role="group" aria-label="Période"></div>
+    <p class="muted" id="perInfo" style="margin:-6px 0 14px"></p>
+    <div class="two">
+      <div class="card"><div id="subjAvgs"></div><p class="muted" id="noGrade"></p></div>
+      <div class="side sticky">
+      <form class="card form" id="fNote" novalidate>
+        <h2 id="fNoteT">Ajouter une note</h2>
+        <label class="f">Matière<select id="nSubj" class="subjSel"></select></label>
+        <label class="f">Période<select id="nPer"><option value="T1">Trimestre 1</option><option value="T2">Trimestre 2</option><option value="T3">Trimestre 3</option><option value="BB1">Brevet blanc 1</option><option value="BB2">Brevet blanc 2</option></select></label>
+        <div class="fg">
+          <label class="f">Note<input id="nVal" type="number" inputmode="decimal" min="0" step="0.25" placeholder="15"></label>
+          <label class="f">Sur<input id="nMax" type="number" inputmode="decimal" min="1" step="1" value="20"></label>
+          <label class="f">Coefficient<input id="nCoef" type="number" inputmode="decimal" min="0.5" step="0.5" value="1"></label>
+        </div>
+        <label class="f">Intitulé<input id="nTitle" type="text" placeholder="ex. Contrôle chapitre 3" maxlength="80"></label>
+        <label class="f">Date<input id="nDate" type="date"></label>
+        <p class="err" id="nErr"></p>
+        <div class="row"><button class="btn" id="nSave" type="submit">Ajouter la note</button><button class="btn ghost" id="nCancel" type="button" hidden>Annuler</button><button class="btn danger" id="nDel" type="button" hidden>Supprimer</button></div>
+      </form>
+      <form class="card form" id="fGoal" novalidate>
+        <h2>Quelle note me faut-il ?</h2>
+        <label class="f">Matière<select id="oSubj" class="subjSel"></select></label>
+        <div class="fg">
+          <label class="f">Moyenne visée<input id="oTarget" type="number" inputmode="decimal" min="0" max="20" step="0.5" value="14"></label>
+          <label class="f">Coef du prochain contrôle<input id="oCoef" type="number" inputmode="decimal" min="0.5" step="0.5" value="1"></label>
+        </div>
+        <div class="goal" id="oRes" aria-live="polite"></div>
+      </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-devoirs" hidden>
+    <div class="vh"><h1>Devoirs</h1><div class="row"><span class="muted" id="hwCount"></span></div></div>
+    <div class="two">
+      <div class="card" id="hwList"></div>
+      <form class="card form sticky" id="fHw" novalidate>
+        <h2 id="fHwT">Ajouter un devoir</h2>
+        <label class="f">Matière<select id="hSubj" class="subjSel"></select></label>
+        <label class="f">Pour le<input id="hDue" type="date"></label>
+        <label class="f">À faire<textarea id="hText" style="min-height:96px" placeholder="ex. Exercices 4 et 5 page 112" maxlength="300"></textarea></label>
+        <p class="err" id="hErr"></p>
+        <div class="row"><button class="btn" id="hSave" type="submit">Ajouter le devoir</button><button class="btn ghost" id="hCancel" type="button" hidden>Annuler</button><button class="btn danger" id="hDel" type="button" hidden>Supprimer</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="view" id="v-messages" hidden>
+    <div class="vh"><h1>Messages</h1><div class="row"><button class="btn" type="button" data-act="msgCompose">Écrire un message</button><button class="btn ghost" type="button" data-act="msgRefresh">Actualiser</button></div></div>
+    <div class="card" id="msgGate" hidden></div>
+    <div id="msgMain" hidden>
+      <div class="seg" id="msgSeg" role="group" aria-label="Dossier" style="margin-bottom:10px"><button type="button" data-box="received">Reçus</button><button type="button" data-box="sent">Envoyés</button><button type="button" data-box="archived">Archivés</button></div>
+      <p class="muted" id="msgRights" style="margin-bottom:14px"></p>
+      <div class="two">
+        <div class="card"><div class="mlist" id="msgList"></div></div>
+        <div class="card sticky" id="msgView"><p class="muted">Choisis un message pour le lire.</p></div>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:14px">Ce sont tes vrais messages École Directe. Pour écrire ou répondre, Mon Carnet ouvre la messagerie d’École Directe.</p>
+  </section>
+
+  <section class="view" id="v-fiches" hidden>
+    <div class="vh"><h1>Fiches de révision</h1><p>Colle ton cours : il est découpé en fiches avec l’essentiel, le vocabulaire et des questions pour te tester.</p></div>
+    <div class="fi">
+      <form class="card form" id="fGen" novalidate>
+        <label class="f" for="cours">Mon cours</label>
+        <textarea id="cours" placeholder="Colle ici le texte de ton cours…"></textarea>
+        <div class="drop">
+          <label class="btn ghost" for="gFile">Ajouter un fichier .txt</label>
+          <input id="gFile" type="file" accept=".txt,text/plain">
+          <div class="thumb" id="thumb" hidden></div>
+        </div>
+        <div class="fg">
+          <label class="f">Matière<select id="gMat" class="subjSel"></select></label>
+          <label class="f">Classe<select id="gNiv"><option>6e</option><option>5e</option><option selected>4e</option><option>3e</option></select></label>
+          <label class="f">Nombre de fiches<select id="gNb"><option value="auto">Automatique</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+        </div>
+        <p class="mode" id="gMode">Le cours est découpé automatiquement : idées importantes, définitions et dates.</p>
+        <div class="row"><button class="btn" id="gBtn" type="submit">Créer mes fiches</button><button class="btn ghost" id="gClear" type="button">Vider</button></div>
+        <p id="gMsg" aria-live="polite"></p>
+      </form>
+      <div class="card"><h2>Mes fiches</h2><ul class="sets" id="sets"></ul></div>
+    </div>
+    <div id="setView"></div>
+  </section>
+
+  <section class="view" id="v-reglages" hidden>
+    <div class="vh"><h1>Réglages</h1></div>
+    <div class="rg">
+      <form class="card form" id="fMe" novalidate>
+        <h2>Moi</h2>
+        <label class="f">Prénom<input id="meName" type="text" maxlength="30" autocomplete="given-name"></label>
+        <label class="f">Classe<input id="meCls" type="text" maxlength="12" placeholder="ex. 4e B"></label>
+        <label class="f">Collège<input id="meSchool" type="text" maxlength="60" placeholder="ex. Collège Jean Moulin"></label>
+      </form>
+      <div class="card">
+        <h2>Mes matières</h2>
+        <p class="muted">Touche la couleur pour la changer.</p>
+        <ul class="sjl" id="sjl"></ul>
+        <form class="row" id="fSj" novalidate><input id="sjNew" type="text" placeholder="Nouvelle matière" maxlength="30" style="flex:1 1 10em"><button class="btn" type="submit">Ajouter</button></form>
+      </div>
+      <div class="card form">
+        <h2>Apparence</h2>
+        <div class="seg" id="themeSeg" role="group" aria-label="Thème"><button type="button" data-mode="">Automatique</button><button type="button" data-mode="light">Clair</button><button type="button" data-mode="dark">Sombre</button></div>
+        <p class="muted">« Automatique » suit le réglage de ton téléphone ou de ton ordi.</p>
+        <h3 style="margin-top:8px">Police d’écriture</h3>
+        <div class="fonts" id="fontList" role="group" aria-label="Police d’écriture"></div>
+      </div>
+      <div class="card form">
+        <h2>Rappels de devoirs</h2>
+        <label class="tg"><input type="checkbox" class="ck" id="rOn"> Me rappeler mes devoirs dans l’appli</label>
+        <label class="f">Me prévenir<select id="rAv"><option value="1">La veille</option><option value="2">2 jours avant</option><option value="3">3 jours avant</option></select></label>
+        <div id="icsBox" class="form" hidden>
+          <p class="muted">Pour recevoir une vraie notification sur ton téléphone, ajoute tes devoirs à ton agenda : un rappel sonne à 18 h.</p>
+          <button class="btn ghost" type="button" data-act="ics">Ajouter mes devoirs à mon agenda</button>
+        </div>
+        <div id="deskBox" class="form" hidden></div>
+      </div>
+      <div class="card form">
+        <h2>Connexion à École Directe</h2>
+        <p id="extState" class="muted">Extension pas encore détectée sur ce navigateur.</p>
+        <div class="row"><button class="btn" type="button" data-act="edLogin" id="edConn" hidden>Se connecter à École Directe</button><button class="btn" type="button" data-act="edSync" id="edSyncB" hidden>Mettre à jour maintenant</button><button class="btn ghost" type="button" data-act="edLogout" id="edOut" hidden>Se déconnecter</button></div>
+        <p class="muted">Sur ordinateur, avec Chrome ou Edge, l’extension Mon Carnet te connecte à ton compte École Directe. Tes notes, tes devoirs et ton emploi du temps arrivent ici tout seuls. Ton mot de passe est tapé dans l’extension et envoyé seulement à École Directe : Mon Carnet ne le voit jamais. En cochant « Se souvenir de moi », tu es reconnecté tout seul à chaque ouverture.</p>
+        <a class="btn ghost" id="extBtn" href="mon-carnet-extension.zip" download style="text-decoration:none;justify-self:start">Télécharger l’extension</a>
+        <details><summary style="cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center">Comment l’installer</summary>
+          <ol class="steps">
+            <li>Télécharge l’extension, puis fais un clic droit sur le fichier .zip et choisis « Extraire tout ».</li>
+            <li>Dans Chrome, tape <code>chrome://extensions</code> dans la barre d’adresse (dans Edge : <code>edge://extensions</code>).</li>
+            <li>Active le « Mode développeur ».</li>
+            <li>Clique sur « Charger l’extension non empaquetée » et choisis le dossier que tu viens d’extraire.</li>
+            <li>Reviens ici et clique sur « Se connecter à École Directe » en haut de la page.</li>
+          </ol>
+          <p class="muted" style="margin-top:8px">Elle ne marche pas sur téléphone : là, ajoute tes notes et tes devoirs à la main.</p>
+        </details>
+      </div>
+      <div class="card form">
+        <h2>Mes données</h2>
+        <p class="muted" id="dataWhere"></p>
+        <div class="row"><button class="btn ghost" type="button" data-act="copyData">Copier mes données</button><button class="btn danger" type="button" data-act="wipe">Tout effacer</button></div>
+        <details><summary style="cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center">Importer des données</summary>
+          <div class="form"><textarea id="impTxt" style="min-height:120px" placeholder="Colle ici les données copiées sur un autre appareil"></textarea><button class="btn" type="button" data-act="import">Importer</button></div>
+        </details>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+<footer><p>Tes notes, devoirs et fiches restent dans ce navigateur : personne d’autre ne les voit. Mon Carnet n’est pas un site officiel d’École Directe. <a href="confidentialite.html">Confidentialité</a></p></footer>
+<div id="toast" role="status"></div>
+<div id="modal" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>

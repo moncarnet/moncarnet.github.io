@@ -36,7 +36,7 @@ function demo(){
    .split(';').map(s=>{const [sj,v,m,c,ago,t,per]=s.split('|');return{id:uid(),subj:sj,value:+v,max:+m,coef:+c,date:addD(-ago),title:t,...(per?{per}:{})}});
   const devoirs=[['ma',1,0,'Exercices 12 et 14 page 87'],['fr',2,0,'Apprendre les deux premières strophes de la poésie'],['hg',3,0,'Réviser le chapitre 3 pour le contrôle'],['an',1,1,'Fiche de vocabulaire « Food »'],['sv',-1,0,'Finir le schéma de la digestion'],['es',6,0,'Lire le texte page 42']]
    .map(([sj,o,d,t])=>({id:uid(),subj:sj,due:addD(o),done:!!d,text:t}));
-  return{v:1,demo:true,me:{name:'',cls:'',school:''},prefs:{rappels:true,avance:1,per:'',font:'nunito',nfont:'caveat'},ed:{linked:false,edt:false,last:0},subjects:SUBJ.map(([id,name,color])=>({id,name,color})),edt,notes,devoirs};
+  return{v:1,demo:true,me:{name:'',cls:'',school:''},prefs:{rappels:true,avance:1,per:'',font:'nunito',nfont:''},ed:{linked:false,edt:false,last:0},subjects:SUBJ.map(([id,name,color])=>({id,name,color})),edt,notes,devoirs};
 }
 function demoF(){return[{id:'demo-revo',demo:true,ts:Date.now(),date:addD(-2),subj:'hg',niv:'4e',mode:'ia',titre:'La Révolution française (1789-1799)',fiches:[
   {titre:'1789 : la fin de l’Ancien Régime',essentiel:['En 1789, le royaume manque d’argent et le pain coûte très cher.','Le 5 mai 1789, Louis XVI réunit les États généraux.','Le 17 juin, les députés du tiers état se proclament Assemblée nationale.','Le 14 juillet 1789, les Parisiens prennent la Bastille.','Dans la nuit du 4 août, les privilèges sont abolis.'],
@@ -60,7 +60,7 @@ function norm(o){
   return{v:1,demo:!!o.demo,me:{name:String(o.me?.name||''),cls:String(o.me?.cls||''),school:String(o.me?.school||'')},
     prefs:{rappels:o.prefs?.rappels!==false,avance:[1,2,3].includes(o.prefs?.avance)?o.prefs.avance:1,
       per:['T1','T2','T3','BB1','BB2','Y'].includes(o.prefs?.per)?o.prefs.per:'',
-      font:FONT_KEYS.includes(o.prefs?.font)?o.prefs.font:'nunito',nfont:FONT_KEYS.includes(o.prefs?.nfont)?o.prefs.nfont:'caveat'},
+      font:FONT_KEYS.includes(o.prefs?.font)?o.prefs.font:'nunito',nfont:FONT_KEYS.includes(o.prefs?.nfont)&&(o.prefs.nset||o.prefs.nfont!=='caveat')?o.prefs.nfont:'',nset:!!o.prefs?.nset},
     ed:{linked:!!o.ed?.linked,edt:!!o.ed?.edt,last:+o.ed?.last||0,who:String(o.ed?.who||'').slice(0,80)},
     edPer:normEdPer(o.edPer),
     subjects:arr(o.subjects).filter(s=>s&&s.id).map(s=>({id:String(s.id),name:String(s.name||'Matière'),color:PAL.includes(s.color)?s.color:PAL[0]})),
@@ -165,9 +165,9 @@ const FONTS={
   comic:{n:'Comic Neue',d:'Arrondie et fun',f:'Comic Neue',g:'Comic+Neue:wght@400;700',s:.84,w:700},
   patrick:{n:'Patrick Hand',d:'Écrite à la main',f:'Patrick Hand',g:'Patrick+Hand',s:.95,w:400},
   fredoka:{n:'Fredoka',d:'Dessin animé',f:'Fredoka',g:'Fredoka:wght@400;600;700',s:.82,w:700},
-  orbitron:{n:'Orbitron',d:'Futuriste',f:'Orbitron',g:'Orbitron:wght@400;700',s:.66,w:700,t:0},
+  orbitron:{n:'Orbitron',d:'Futuriste',f:'Orbitron',g:'Orbitron:wght@400;700',s:.66,a:.8,w:700,t:0},
   merri:{n:'Merriweather',d:'Comme un livre',f:'Merriweather',g:'Merriweather:wght@400;700',s:.74,w:700},
-  retro:{n:'Jeu rétro',d:'Vieux jeux d’arcade',f:'Press Start 2P',g:'Press+Start+2P',s:.58,w:400,t:0},
+  retro:{n:'Jeu rétro',d:'Vieux jeux d’arcade',f:'Press Start 2P',g:'Press+Start+2P',s:.58,a:.5,w:400,t:0},
   bangers:{n:'Bangers',d:'BD et manga',f:'Bangers',g:'Bangers',s:.98,w:400,t:0},
   marker:{n:'Marqueur',d:'Gros feutre',f:'Permanent Marker',g:'Permanent+Marker',s:.82,w:400,t:0}
 };
@@ -180,13 +180,13 @@ function loadFonts(keys){
 }
 const fontStack=k=>`"${FONTS[k].f}",Nunito,system-ui,sans-serif`;
 const textFont=()=>FONTS[S.prefs.font]&&FONTS[S.prefs.font].t!==0?S.prefs.font:'nunito';
-const markFont=()=>FONTS[S.prefs.nfont]?S.prefs.nfont:'caveat';
+const markFont=()=>FONTS[S.prefs.nfont]?S.prefs.nfont:textFont()==='nunito'?'caveat':textFont();
 function applyFont(){
   const k=textFont(),m=markFont();loadFonts([k,m]);
   const r=document.documentElement.style;
   if(k==='nunito'){r.removeProperty('--font');r.removeProperty('--hfont')}else{r.setProperty('--font',fontStack(k));r.setProperty('--hfont',fontStack(k))}
-  if(m==='caveat'){for(const v of ['--nfont','--ns','--nw'])r.removeProperty(v)}
-  else{r.setProperty('--nfont',`"${FONTS[m].f}",Caveat,cursive`);r.setProperty('--ns',String(FONTS[m].s));r.setProperty('--nw',String(FONTS[m].w))}
+  if(m==='caveat'){for(const v of ['--nfont','--ns','--nw','--as'])r.removeProperty(v)}
+  else{r.setProperty('--nfont',`"${FONTS[m].f}",Caveat,cursive`);r.setProperty('--ns',String(FONTS[m].s));r.setProperty('--nw',String(FONTS[m].w));r.setProperty('--as',String(FONTS[m].a||1))}
   const box=$('#fontList'),marks=fontFor==='nfont';
   if(box.dataset.f!==fontFor){
     box.dataset.f=fontFor;
@@ -883,7 +883,7 @@ $('#msgList').addEventListener('click',e=>{const b=e.target.closest('[data-msg]'
 $('#msgSeg').addEventListener('click',e=>{const b=e.target.closest('[data-box]');if(!b)return;msgBox=b.dataset.box;msgOpen=null;renderMsgs();loadMsgs(msgBox)});
 $('#perSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-per]');if(!b)return;S.prefs.per=b.dataset.per;saveMain();if(!editing.notes)FORMS.notes.reset();renderNotes()});
 $('#fGoal').addEventListener('input',renderGoal);$('#fGoal').addEventListener('change',renderGoal);$('#fGoal').addEventListener('submit',e=>e.preventDefault());
-$('#fontList').addEventListener('click',e=>{const b=e.target.closest('button[data-font]');if(!b)return;S.prefs[fontFor]=b.dataset.font;saveMain();applyFont();toast((fontFor==='nfont'?'Notes et prénom : ':'Texte : ')+FONTS[b.dataset.font].n)});
+$('#fontList').addEventListener('click',e=>{const b=e.target.closest('button[data-font]');if(!b)return;const k=b.dataset.font;if(fontFor==='nfont'){S.prefs.nfont=k;S.prefs.nset=true}else{S.prefs.font=k;S.prefs.nfont='';S.prefs.nset=false}saveMain();applyFont();toast((fontFor==='nfont'?'Notes, moyennes et prénom : ':'Tout : ')+FONTS[k].n)});
 $('#fontSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-ft]');if(!b)return;fontFor=b.dataset.ft;applyFont()});
 document.addEventListener('change',e=>{
   const t=e.target;

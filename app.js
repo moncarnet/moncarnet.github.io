@@ -36,7 +36,7 @@ function demo(){
    .split(';').map(s=>{const [sj,v,m,c,ago,t,per]=s.split('|');return{id:uid(),subj:sj,value:+v,max:+m,coef:+c,date:addD(-ago),title:t,...(per?{per}:{})}});
   const devoirs=[['ma',1,0,'Exercices 12 et 14 page 87'],['fr',2,0,'Apprendre les deux premières strophes de la poésie'],['hg',3,0,'Réviser le chapitre 3 pour le contrôle'],['an',1,1,'Fiche de vocabulaire « Food »'],['sv',-1,0,'Finir le schéma de la digestion'],['es',6,0,'Lire le texte page 42']]
    .map(([sj,o,d,t])=>({id:uid(),subj:sj,due:addD(o),done:!!d,text:t}));
-  return{v:1,demo:true,me:{name:'',cls:'',school:''},prefs:{rappels:true,avance:1,per:'',font:'nunito'},ed:{linked:false,edt:false,last:0},subjects:SUBJ.map(([id,name,color])=>({id,name,color})),edt,notes,devoirs};
+  return{v:1,demo:true,me:{name:'',cls:'',school:''},prefs:{rappels:true,avance:1,per:'',font:'nunito',nfont:'caveat'},ed:{linked:false,edt:false,last:0},subjects:SUBJ.map(([id,name,color])=>({id,name,color})),edt,notes,devoirs};
 }
 function demoF(){return[{id:'demo-revo',demo:true,ts:Date.now(),date:addD(-2),subj:'hg',niv:'4e',mode:'ia',titre:'La Révolution française (1789-1799)',fiches:[
   {titre:'1789 : la fin de l’Ancien Régime',essentiel:['En 1789, le royaume manque d’argent et le pain coûte très cher.','Le 5 mai 1789, Louis XVI réunit les États généraux.','Le 17 juin, les députés du tiers état se proclament Assemblée nationale.','Le 14 juillet 1789, les Parisiens prennent la Bastille.','Dans la nuit du 4 août, les privilèges sont abolis.'],
@@ -54,12 +54,13 @@ const LK='carnet-main-v1',LF='carnet-fiches-v1';
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const arr=v=>Array.isArray(v)?v:[];
+const FONT_KEYS=['nunito','caveat','minecraft','lexend','atkinson','andika','comic','patrick','fredoka','orbitron','merri','retro','bangers','marker'];
 function norm(o){
   if(!o||typeof o!=='object'||!Array.isArray(o.subjects))return null;
   return{v:1,demo:!!o.demo,me:{name:String(o.me?.name||''),cls:String(o.me?.cls||''),school:String(o.me?.school||'')},
     prefs:{rappels:o.prefs?.rappels!==false,avance:[1,2,3].includes(o.prefs?.avance)?o.prefs.avance:1,
       per:['T1','T2','T3','BB1','BB2','Y'].includes(o.prefs?.per)?o.prefs.per:'',
-      font:['nunito','lexend','atkinson','andika','comic','patrick','merri'].includes(o.prefs?.font)?o.prefs.font:'nunito'},
+      font:FONT_KEYS.includes(o.prefs?.font)?o.prefs.font:'nunito',nfont:FONT_KEYS.includes(o.prefs?.nfont)?o.prefs.nfont:'caveat'},
     ed:{linked:!!o.ed?.linked,edt:!!o.ed?.edt,last:+o.ed?.last||0,who:String(o.ed?.who||'').slice(0,80)},
     edPer:normEdPer(o.edPer),
     subjects:arr(o.subjects).filter(s=>s&&s.id).map(s=>({id:String(s.id),name:String(s.name||'Matière'),color:PAL.includes(s.color)?s.color:PAL[0]})),
@@ -152,29 +153,47 @@ function renderHeader(){
 }
 
 /* ---------- fonts (Réglages) ---------- */
+/* n: name, d: description, f: family, g: Google Fonts query, s: size of the marks and the name (Caveat = 1), w: their weight,
+   t:0 = only for the marks and the name (hard to read as body text) */
 const FONTS={
-  nunito:{n:'Nunito',d:'Par défaut, ronde et douce',f:'Nunito',g:''},
-  lexend:{n:'Lexend',d:'Facile à lire',f:'Lexend',g:'Lexend:wght@400;600;700'},
-  atkinson:{n:'Atkinson Hyperlegible',d:'Très lisible',f:'Atkinson Hyperlegible',g:'Atkinson+Hyperlegible:wght@400;700'},
-  andika:{n:'Andika',d:'Aide pour la dyslexie',f:'Andika',g:'Andika:wght@400;700'},
-  comic:{n:'Comic Neue',d:'Arrondie et fun',f:'Comic Neue',g:'Comic+Neue:wght@400;700'},
-  patrick:{n:'Patrick Hand',d:'Comme écrite à la main',f:'Patrick Hand',g:'Patrick+Hand'},
-  merri:{n:'Merriweather',d:'Classique, comme un livre',f:'Merriweather',g:'Merriweather:wght@400;700'}
+  nunito:{n:'Nunito',d:'Ronde et douce',f:'Nunito',g:'',s:.8,w:800},
+  caveat:{n:'Caveat',d:'Le stylo rouge du prof',f:'Caveat',g:'',s:1,w:700,t:0},
+  minecraft:{n:'Minecraft',d:'En pixels, comme dans le jeu',f:'Monocraft',g:'',s:.8,w:700},
+  lexend:{n:'Lexend',d:'Facile à lire',f:'Lexend',g:'Lexend:wght@400;600;700',s:.74,w:700},
+  atkinson:{n:'Atkinson Hyperlegible',d:'Très lisible',f:'Atkinson Hyperlegible',g:'Atkinson+Hyperlegible:wght@400;700',s:.8,w:700},
+  andika:{n:'Andika',d:'Aide pour la dyslexie',f:'Andika',g:'Andika:wght@400;700',s:.76,w:700},
+  comic:{n:'Comic Neue',d:'Arrondie et fun',f:'Comic Neue',g:'Comic+Neue:wght@400;700',s:.84,w:700},
+  patrick:{n:'Patrick Hand',d:'Écrite à la main',f:'Patrick Hand',g:'Patrick+Hand',s:.95,w:400},
+  fredoka:{n:'Fredoka',d:'Dessin animé',f:'Fredoka',g:'Fredoka:wght@400;600;700',s:.82,w:700},
+  orbitron:{n:'Orbitron',d:'Futuriste',f:'Orbitron',g:'Orbitron:wght@400;700',s:.66,w:700,t:0},
+  merri:{n:'Merriweather',d:'Comme un livre',f:'Merriweather',g:'Merriweather:wght@400;700',s:.74,w:700},
+  retro:{n:'Jeu rétro',d:'Vieux jeux d’arcade',f:'Press Start 2P',g:'Press+Start+2P',s:.58,w:400,t:0},
+  bangers:{n:'Bangers',d:'BD et manga',f:'Bangers',g:'Bangers',s:.98,w:400,t:0},
+  marker:{n:'Marqueur',d:'Gros feutre',f:'Permanent Marker',g:'Permanent+Marker',s:.82,w:400,t:0}
 };
-const fontsLoaded=new Set(['nunito']);
+const fontsLoaded=new Set(['nunito','caveat','minecraft']);
+let fontFor='font'; /* which choice the list in Réglages edits: 'font' (all the text) or 'nfont' (marks and name) */
 function loadFonts(keys){
   const need=keys.filter(k=>FONTS[k]&&FONTS[k].g&&!fontsLoaded.has(k));if(!need.length)return;
   need.forEach(k=>fontsLoaded.add(k));
   const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+need.map(k=>'family='+FONTS[k].g).join('&')+'&display=swap';document.head.appendChild(l);
 }
 const fontStack=k=>`"${FONTS[k].f}",Nunito,system-ui,sans-serif`;
+const textFont=()=>FONTS[S.prefs.font]&&FONTS[S.prefs.font].t!==0?S.prefs.font:'nunito';
+const markFont=()=>FONTS[S.prefs.nfont]?S.prefs.nfont:'caveat';
 function applyFont(){
-  const k=FONTS[S.prefs.font]?S.prefs.font:'nunito';loadFonts([k]);
+  const k=textFont(),m=markFont();loadFonts([k,m]);
   const r=document.documentElement.style;
   if(k==='nunito'){r.removeProperty('--font');r.removeProperty('--hfont')}else{r.setProperty('--font',fontStack(k));r.setProperty('--hfont',fontStack(k))}
-  const box=$('#fontList');
-  if(box&&!box.children.length)box.innerHTML=Object.entries(FONTS).map(([key,o])=>`<button type="button" data-font="${key}" style="font-family:${esc(fontStack(key))}"><b>${esc(o.n)}</b><span>${esc(o.d)} · Aa Bb 123</span></button>`).join('');
-  $$('#fontList button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.font===k)));
+  if(m==='caveat'){for(const v of ['--nfont','--ns','--nw'])r.removeProperty(v)}
+  else{r.setProperty('--nfont',`"${FONTS[m].f}",Caveat,cursive`);r.setProperty('--ns',String(FONTS[m].s));r.setProperty('--nw',String(FONTS[m].w))}
+  const box=$('#fontList'),marks=fontFor==='nfont';
+  if(box.dataset.f!==fontFor){
+    box.dataset.f=fontFor;
+    box.innerHTML=Object.entries(FONTS).filter(([,o])=>marks||o.t!==0).map(([key,o])=>`<button type="button" data-font="${key}" style="font-family:${esc(fontStack(key))}"><b>${esc(o.n)}</b><span>${esc(o.d)}${key===(marks?'caveat':'nunito')?' (par défaut)':''}</span>${marks?'<i>15/20 · Léa</i>':'<span>Aa Bb 123</span>'}</button>`).join('');
+  }
+  $$('#fontList button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.font===(marks?m:k))));
+  $$('#fontSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ft===fontFor)));
 }
 
 /* ---------- reminders ---------- */
@@ -696,7 +715,7 @@ function renderFiches(){
    inside the installed desktop app, the app's own print works directly */
 const slug=t=>String(t||'fiches').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase().slice(0,40)||'fiches';
 function printHtml(s){
-  const c=sub(s.subj),k=FONTS[S.prefs.font]?S.prefs.font:'nunito',col=/^#[0-9a-f]{6}$/i.test(c.color)?c.color:'#ffe14d';
+  const c=sub(s.subj),k=textFont(),col=/^#[0-9a-f]{6}$/i.test(c.color)?c.color:'#ffe14d';
   const fam=FONTS[k].g||'Nunito:wght@400;700;800';
   const card=(f,i)=>`<section class="card"><header><span>${esc(f.titre)}</span><span>${i+1}/${s.fiches.length}</span></header><div class="bd">
 ${f.essentiel.length?`<h4>L’essentiel</h4><ul>${f.essentiel.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
@@ -706,7 +725,7 @@ ${f.quiz.length?`<h4>Teste-toi</h4><ol>${f.quiz.map(q=>`<li>${esc(q.q)}</li>`).j
 </div></section>`;
   return`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(s.titre)} – fiches de révision</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${fam}&display=swap">
-<style>@page{size:A4;margin:12mm}*{box-sizing:border-box}body{margin:0 auto;max-width:190mm;padding:8mm 0;color:#16205a;font:14px/1.5 ${fontStack(k)};-webkit-print-color-adjust:exact;print-color-adjust:exact}
+<style>${k==='minecraft'?`@font-face{font-family:Monocraft;src:url(${new URL('fonts/monocraft.woff2',document.baseURI).href});size-adjust:84%}`:''}@page{size:A4;margin:12mm}*{box-sizing:border-box}body{margin:0 auto;max-width:190mm;padding:8mm 0;color:#16205a;font:14px/1.5 ${fontStack(k)};-webkit-print-color-adjust:exact;print-color-adjust:exact}
 h1{font-size:24px;margin:0}.meta{color:#566089;font-size:12.5px;margin:2px 0 12px}.tip{background:#fff7c2;border:1px dashed #d9b800;border-radius:8px;padding:8px 12px;font-size:13px}
 .card{border:1.5px solid #c9d6ee;border-radius:8px;overflow:hidden;margin:0 0 8mm;break-inside:avoid;page-break-inside:avoid}
 .card header{background:${col};padding:8px 14px;display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:16px}
@@ -864,7 +883,8 @@ $('#msgList').addEventListener('click',e=>{const b=e.target.closest('[data-msg]'
 $('#msgSeg').addEventListener('click',e=>{const b=e.target.closest('[data-box]');if(!b)return;msgBox=b.dataset.box;msgOpen=null;renderMsgs();loadMsgs(msgBox)});
 $('#perSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-per]');if(!b)return;S.prefs.per=b.dataset.per;saveMain();if(!editing.notes)FORMS.notes.reset();renderNotes()});
 $('#fGoal').addEventListener('input',renderGoal);$('#fGoal').addEventListener('change',renderGoal);$('#fGoal').addEventListener('submit',e=>e.preventDefault());
-$('#fontList').addEventListener('click',e=>{const b=e.target.closest('button[data-font]');if(!b)return;S.prefs.font=b.dataset.font;saveMain();applyFont();toast('Police choisie : '+FONTS[S.prefs.font].n)});
+$('#fontList').addEventListener('click',e=>{const b=e.target.closest('button[data-font]');if(!b)return;S.prefs[fontFor]=b.dataset.font;saveMain();applyFont();toast((fontFor==='nfont'?'Notes et prénom : ':'Texte : ')+FONTS[b.dataset.font].n)});
+$('#fontSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-ft]');if(!b)return;fontFor=b.dataset.ft;applyFont()});
 document.addEventListener('change',e=>{
   const t=e.target;
   if(t.dataset.hw){const h=S.devoirs.find(x=>x.id===t.dataset.hw);if(h){h.done=t.checked;saveMain();setTimeout(renderView,250);if(h.done)toast('Bien joué !',()=>{h.done=false;saveMain();renderView()})}}

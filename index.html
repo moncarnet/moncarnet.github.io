@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mon Carnet</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; frame-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; frame-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Mon Carnet : emploi du temps, notes, devoirs, messages et fiches de révision pour les collégiens.">
 <meta name="theme-color" content="#1f3fbf">
@@ -15,6 +15,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Monocraft";src:url(fonts/monocraft.woff2) format("woff2");font-weight:400;font-display:swap;size-adjust:84%}
+@font-face{font-family:"Monocraft";src:url(fonts/monocraft-gras.woff2) format("woff2");font-weight:600 900;font-display:swap;size-adjust:84%}
 /* VOICE everyday: a collégien's own school planner, friendly, clear, fast to use
    IDEA a French cahier: blue cover with a name label, intercalaire tabs, Seyès paper, red-pen grades, bristol revision cards
    PICTURE today's classes as a list with big hanging times; revision sheets drawn as lined bristol cards with a highlighter band
@@ -45,7 +47,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .cov-in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
 .label{background:light-dark(#fff,#eef1ff);color:#16205a;border:0;border-radius:14px;padding:10px 24px 12px;box-shadow:inset 0 0 0 4px light-dark(#fff,#eef1ff),inset 0 0 0 5.5px #1f3fbf66,0 3px 0 rgba(0,0,0,.18);text-align:left;cursor:pointer;display:grid;width:min(340px,100%);transform:rotate(-1.2deg)}
 .lab-k{font-size:13px;color:#566089;font-weight:700}
-.lab-n{font:700 36px/1 Caveat,cursive;color:#16205a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lab-n{font:var(--nw,700) calc(36px*var(--ns,1))/1.12 var(--nfont,Caveat,cursive);color:#16205a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lab-c{font-size:14px;color:#566089}
 .cov-r{text-align:right;margin-left:auto}
 .today{font:700 21px/1.2 var(--hfont,"Baloo 2",sans-serif)}
@@ -85,14 +87,14 @@ main::before{content:"";position:absolute;top:0;bottom:0;left:max(calc(5vw - 14p
 .empty{padding:22px;text-align:center;color:var(--soft)}
 .avg{text-align:center}
 .avg-n{position:relative;display:inline-grid;place-items:center;padding:16px 38px 12px;margin:2px 0}
-.avg-n span{font:700 clamp(58px,8vw,78px)/1 Caveat,cursive;color:var(--red);white-space:nowrap}
+.avg-n span{font:var(--nw,700) calc(clamp(58px,8vw,78px)*var(--ns,1))/1 var(--nfont,Caveat,cursive);color:var(--red);white-space:nowrap}
 .avg-n svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .avg-n path{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:draw .9s .25s ease-out forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.avg-n path{animation:none;stroke-dashoffset:0}}
 .mini{list-style:none;padding:0;margin:10px 0 12px;display:grid;gap:10px}
 .mini li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
-.mini .mk{font-size:24px}
+.mini .mk{font-size:calc(24px*var(--ns,1))}
 .chip{display:inline-flex;align-items:center;font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 40%,var(--paper));white-space:nowrap;max-width:12em;overflow:hidden;text-overflow:ellipsis}
 .due{font-size:13px;font-weight:800;color:var(--soft);white-space:nowrap}
 .late .due,.due.late{color:var(--red)}
@@ -124,15 +126,15 @@ textarea{min-height:210px;resize:vertical;line-height:1.5;font-weight:400}
 .err{color:var(--red);font-weight:700;font-size:14px}
 .two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
 .sticky{position:sticky;top:16px}
-.big{font:700 clamp(44px,6vw,60px)/1 Caveat,cursive;color:var(--red);white-space:nowrap}
+.big{font:var(--nw,700) calc(clamp(44px,6vw,60px)*var(--ns,1))/1 var(--nfont,Caveat,cursive);color:var(--red);white-space:nowrap}
 .sr{display:grid;grid-template-columns:10.5em minmax(0,1fr) 4.2em;gap:6px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .sr:last-child{border-bottom:0}
 .sr-n{font-weight:800;display:flex;gap:8px;align-items:center;line-height:1.2}
 .sr-n i{width:12px;height:12px;border-radius:4px;background:var(--c);flex:none}
 .sr-g{display:flex;flex-wrap:wrap;gap:2px 8px}
-.mk{border:0;background:none;cursor:pointer;font:700 27px/1 Caveat,cursive;color:var(--red);padding:4px;min-height:40px;white-space:nowrap;border-radius:8px}
+.mk{border:0;background:none;cursor:pointer;font:var(--nw,700) calc(27px*var(--ns,1))/1 var(--nfont,Caveat,cursive);color:var(--red);padding:4px;min-height:40px;white-space:nowrap;border-radius:8px}
 .mk:hover{background:color-mix(in srgb,var(--red) 10%,transparent)}
-.mk small{font-size:17px}
+.mk small{font-size:max(13px,calc(17px*var(--ns,1)))}
 .mk sup{font:800 11px var(--font,Nunito,sans-serif);color:var(--soft);margin-left:2px}
 .sr-a{font:800 22px/1 var(--hfont,"Baloo 2",sans-serif);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sr-a.low{color:var(--red)}
@@ -172,7 +174,7 @@ details.done-list summary{cursor:pointer;font-weight:800;min-height:44px;display
 .bris{background:var(--paper);border-radius:6px;border:1px solid var(--edge);box-shadow:0 2px 0 var(--edge);overflow:hidden;font-size:16px;line-height:28px}
 .bris header{background:var(--c);color:#16205a;padding:12px 18px 10px;display:flex;justify-content:space-between;gap:10px;align-items:start}
 .bris header h3{font-size:20px;line-height:1.15}
-.bris header span{font:700 20px/1 Caveat,cursive;white-space:nowrap}
+.bris header span{font:var(--nw,700) calc(20px*var(--ns,1))/1 var(--nfont,Caveat,cursive);white-space:nowrap}
 .bd{padding:4px 18px 18px;background-image:linear-gradient(transparent 27px,var(--line) 27px);background-size:100% 28px;background-position:0 4px}
 .bd h4{margin:0;font:800 14px/28px var(--font,Nunito,sans-serif);color:var(--red)}
 .bd ul{margin:0;padding-left:20px}
@@ -217,7 +219,7 @@ details.done-list summary{cursor:pointer;font-weight:800;min-height:44px;display
 .remind svg{width:24px;height:24px;color:var(--red);flex:none}
 .remind p{flex:1 1 240px}
 .seg{display:flex;gap:4px;background:var(--panel);border-radius:12px;padding:4px;flex-wrap:wrap}
-.seg button{flex:1 1 6em;min-height:42px;border:0;border-radius:9px;background:none;font-weight:800;cursor:pointer;color:var(--ink)}
+.seg button{flex:1 1 auto;min-width:max-content;padding:4px 12px;min-height:42px;border:0;border-radius:9px;background:none;font-weight:800;cursor:pointer;color:var(--ink)}
 .seg button[aria-pressed=true]{background:var(--btn);color:#fff}
 .tg{display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer;min-height:44px}
 .steps{margin:0;padding-left:22px;display:grid;gap:4px}
@@ -245,20 +247,21 @@ details.done-list summary{cursor:pointer;font-weight:800;min-height:44px;display
 .sr-a small{display:block;font:800 12px/1.5 var(--font,Nunito,sans-serif)}
 .up{color:light-dark(#237a3b,#7ee0a1)}
 .down{color:var(--red)}
-.goal b{display:block;font:700 40px/1.05 Caveat,cursive;color:var(--red)}
+.goal b{display:block;font:var(--nw,700) calc(40px*var(--ns,1))/1.05 var(--nfont,Caveat,cursive);color:var(--red)}
 .goal p{margin-top:4px}
 .fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px}
 .fonts button{text-align:left;border:1.5px solid var(--edge);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer;display:grid;gap:2px;min-height:44px}
 .fonts button[aria-pressed=true]{border-color:var(--btn);box-shadow:inset 0 0 0 1.5px var(--btn)}
 .fonts b{font-size:16px}
 .fonts span{font-size:14px;color:var(--soft)}
+.fonts i{font-style:normal;font-size:20px;color:var(--red)}
 @media print{body.printing .cover,body.printing footer,body.printing .demo,body.printing .remind,body.printing .view:not(#v-fiches),body.printing #v-fiches>:not(#setView),body.printing .set-h .row,body.printing #toast{display:none!important}body.printing main{background:none;padding:0}body.printing main::before{display:none}.bris{break-inside:avoid}}
 .mb textarea{min-height:180px;font-size:14px}
 footer{padding:0 max(5vw,16px) 40px;background:var(--bg)}
 footer p{max-width:1180px;margin:0 auto;font-size:14px;color:var(--soft)}
 @media (max-width:900px){.home,.two,.fi{grid-template-columns:minmax(0,1fr)}.sticky{position:static}}
 @media (max-width:760px){.days{display:flex}.week{grid-template-columns:minmax(0,1fr)}.dcol{display:none}.dcol.sel{display:block}.ci{padding:12px 14px 12px 18px}.ci b{font-size:17px}}
-@media (max-width:600px){.cov-r{text-align:left;margin-left:0}.sync,.cov-tools{justify-content:flex-start}.label{width:100%}.lab-n{font-size:32px}.tl-i{grid-template-columns:3.9em minmax(0,1fr);gap:10px}.tl-t{font-size:22px}.sr{grid-template-columns:minmax(0,1fr) auto}.sr-g{grid-column:1/-1;order:3}.bar{order:4}.card{padding:16px}}
+@media (max-width:600px){.cov-r{text-align:left;margin-left:0}.sync,.cov-tools{justify-content:flex-start}.label{width:100%}.lab-n{font-size:calc(32px*var(--ns,1))}.tl-i{grid-template-columns:3.9em minmax(0,1fr);gap:10px}.tl-t{font-size:22px}.sr{grid-template-columns:minmax(0,1fr) auto}.sr-g{grid-column:1/-1;order:3}.bar{order:4}.card{padding:16px}}
 </style>
 </head>
 <body>
@@ -442,6 +445,7 @@ footer p{max-width:1180px;margin:0 auto;font-size:14px;color:var(--soft)}
         <div class="seg" id="themeSeg" role="group" aria-label="Thème"><button type="button" data-mode="">Automatique</button><button type="button" data-mode="light">Clair</button><button type="button" data-mode="dark">Sombre</button></div>
         <p class="muted">« Automatique » suit le réglage de ton téléphone ou de ton ordi.</p>
         <h3 style="margin-top:8px">Police d’écriture</h3>
+        <div class="seg" id="fontSeg" role="group" aria-label="Que veux-tu changer ?"><button type="button" data-ft="font">Tout le texte</button><button type="button" data-ft="nfont">Notes et prénom</button></div>
         <div class="fonts" id="fontList" role="group" aria-label="Police d’écriture"></div>
       </div>
       <div class="card form">
@@ -487,6 +491,6 @@ footer p{max-width:1180px;margin:0 auto;font-size:14px;color:var(--soft)}
 <div id="toast" role="status"></div>
 <div id="modal" hidden></div>
 
-<script src="app.js?v=0d60418361"></script>
+<script src="app.js?v=b07d389384"></script>
 </body>
 </html>

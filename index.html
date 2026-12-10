@@ -199,7 +199,7 @@ details.done-list summary{cursor:pointer;font-weight:800;min-height:44px;display
 .mb{background:var(--paper);border-radius:18px;padding:22px;max-width:460px;width:100%;display:grid;gap:14px;box-shadow:0 10px 40px rgba(0,0,0,.3);max-height:calc(100vh - 32px);overflow:auto}
 .mb.wide{max-width:640px}
 .mb textarea#edTxt{min-height:140px}
-.cov-tools{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.cov-tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:10px}
 .ib{width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer;position:relative;padding:0}
 .ib:hover{background:rgba(255,255,255,.26)}
 .ib svg{width:22px;height:22px}
@@ -268,6 +268,7 @@ footer p{max-width:1180px;margin:0 auto;font-size:14px;color:var(--soft)}
     <div class="cov-r"><div class="today" id="todayTxt"></div><div class="sync" id="sync">Enregistré sur cet appareil</div>
       <div class="cov-tools">
         <button class="ib txt" id="edBtn" type="button" data-act="edMain" title="Importer depuis École Directe"><span class="dot" aria-hidden="true"></span><span id="edLbl">École Directe</span></button>
+        <button class="ib txt" id="outBtn" type="button" data-act="edOutNow" title="Se déconnecter d’École Directe" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Se déconnecter</button>
         <button class="ib" id="bell" type="button" aria-label="Rappels de devoirs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="n" id="bellN" hidden>0</span></button>
         <button class="ib" id="themeBtn" type="button" aria-label="Passer en mode sombre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" id="themeIco"></svg></button>
       </div>
@@ -486,6 +487,6 @@ footer p{max-width:1180px;margin:0 auto;font-size:14px;color:var(--soft)}
 <div id="toast" role="status"></div>
 <div id="modal" hidden></div>
 
-<script src="app.js"></script>
+<script src="app.js?v=0d60418361"></script>
 </body>
 </html>

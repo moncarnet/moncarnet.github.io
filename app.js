@@ -354,7 +354,7 @@ function renderExt(){
   const s=$('#extState');
   s.textContent=on?'Connecté à École Directe'+(edSt.prenom?' : '+[edSt.prenom,edSt.nom].filter(Boolean).join(' ')+(edSt.classe?' ('+edSt.classe+')':''):'')+'.':canLogin?'Extension installée. Tu n’es pas encore connecté à École Directe.':old?'Ton extension est trop ancienne et a une faille de sécurité : installe la nouvelle (bouton ci-dessous).':'Extension pas encore détectée sur ce navigateur.';
   s.className=on?'ok':'muted';
-  $('#edConn').hidden=!(canLogin&&!on);$('#edSyncB').hidden=!on;$('#edOut').hidden=!on;
+  $('#edConn').hidden=!(canLogin&&!on);$('#edSyncB').hidden=!on;$('#edOut').hidden=!on;const ob=$('#outBtn');if(ob)ob.hidden=!on;
 }
 function edLogin(){postExt({type:'mon-carnet-login',v:2});toast('La page de connexion École Directe s’ouvre dans un nouvel onglet.')}
 function edSync(manual){
@@ -834,6 +834,10 @@ document.addEventListener('click',e=>{
   if(a==='msgRefresh'){if(edSt.connected)loadMsgs(msgBox,true);else toast('Connecte-toi d’abord à École Directe.')}
   if(a==='msgCopy'&&msgOpen&&msgOpen.data)copy((msgOpen.data.subject||'')+'\n\n'+msgOpen.data.text);
   if(a==='edSync')edSync(true);
+  if(a==='edOutNow'){
+    postExt({type:'mon-carnet-logout',v:2});edSt={connected:false};renderExt();if(view==='messages')renderMsgs();
+    toast('Tu es déconnecté d’École Directe.',ref?null:()=>ask('Effacer aussi tes notes, devoirs, cours et fiches de cet appareil ? On ne pourra pas revenir en arrière.','Tout effacer',()=>{wipe(false);toast('Tout est effacé.')}),'Effacer mes données');
+  }
   if(a==='edLogout'){
     const out=clear=>{closeModal();postExt({type:'mon-carnet-logout',v:2});edSt={connected:false};if(clear)wipe(false);renderExt();toast(clear?'Tu es déconnecté et tes données sont effacées d’ici.':'Tu es déconnecté d’École Directe.')};
     modal(`<h2>Se déconnecter</h2><p>${ref?'Tes notes restent gardées dans ton compte Claude. Sur un ordinateur partagé, déconnecte-toi aussi de Claude.':'Sur un ordinateur du collège ou partagé, efface aussi tes données : sinon, la personne suivante pourra voir tes notes.'}</p><div class="row">${ref?'':'<button class="btn danger" type="button" id="loAll">Me déconnecter et tout effacer ici</button>'}<button class="btn" type="button" id="loOnly">Me déconnecter seulement</button><button class="btn ghost" type="button" id="mNo">Annuler</button></div>`,()=>{if(!ref)$('#loAll').onclick=()=>out(true);$('#loOnly').onclick=()=>out(false);$('#mNo').onclick=closeModal});

@@ -1016,6 +1016,8 @@ function questions(id){
   const seen=new Set();return shuffle(out.filter(x=>x.q&&x.r&&!seen.has(x.q)&&seen.add(x.q))).slice(0,12);
 }
 function renderQuizCard(){
+  const cs=S.devoirs.filter(x=>!x.done&&isCtl(x)&&diffDays(x.due)>=0).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,5);
+  $('#ctls').innerHTML=cs.length?cs.map(x=>`<li>${chip(x.subj)}<span>${esc(x.text)}</span><span class="due">${esc(inDays(diffDays(x.due)))}</span></li>`).join(''):'<li style="display:block" class="muted">Aucun contrôle prévu.</li>';
   const el=$('#qSel'),v=el.value;el.innerHTML='<option value="">Toutes mes fiches</option>'+F.map(s=>`<option value="${esc(s.id)}">${esc(s.titre)}</option>`).join('');if(F.some(s=>s.id===v))el.value=v;
   const n=questions('').length;$('#qInfo').textContent=n?'Réponds à des questions tirées de tes fiches et gagne des points.':'Crée d’abord des fiches : les questions viendront d’elles.';$('#qGo').disabled=!n;
 }

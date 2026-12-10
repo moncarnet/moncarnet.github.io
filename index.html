@@ -195,7 +195,7 @@ details.done-list summary{cursor:pointer;font-weight:800;min-height:44px;display
 .sjl li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center}
 .sw{width:44px;height:44px;border-radius:12px;border:2px solid var(--edge);background:var(--c);cursor:pointer}
 .sjl .ed{min-height:44px}
-#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,calc(100% + 40px));background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:14px;display:flex;gap:12px;align-items:center;transition:transform .25s;z-index:20;max-width:calc(100% - 32px);font-weight:700}
+#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,calc(100% + 130px));background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:14px;display:flex;gap:12px;align-items:center;transition:transform .25s;z-index:20;max-width:calc(100% - 32px);font-weight:700}
 #toast.on{transform:translate(-50%,0)}
 #toast button{background:none;border:1.5px solid currentColor;color:inherit;border-radius:10px;min-height:38px;padding:4px 12px;font-weight:800;cursor:pointer}
 #modal{position:fixed;inset:0;background:rgba(10,14,40,.55);display:grid;place-items:center;padding:16px;z-index:30;overflow:auto}
@@ -263,12 +263,158 @@ footer p{max-width:1180px;margin:0 auto;font-size:14px;color:var(--soft)}
 @media (max-width:900px){.home,.two,.fi{grid-template-columns:minmax(0,1fr)}.sticky{position:static}}
 @media (max-width:760px){.days{display:flex}.week{grid-template-columns:minmax(0,1fr)}.dcol{display:none}.dcol.sel{display:block}.ci{padding:12px 14px 12px 18px}.ci b{font-size:17px}}
 @media (max-width:600px){.cov-r{text-align:left;margin-left:0}.sync,.cov-tools{justify-content:flex-start}.label{width:100%}.lab-n{font-size:calc(32px*var(--ns,1))}.tl-i{grid-template-columns:3.9em minmax(0,1fr);gap:10px}.tl-t{font-size:22px}.sr{grid-template-columns:minmax(0,1fr) auto}.sr-g{grid-column:1/-1;order:3}.bar{order:4}.card{padding:16px}}
+/* ===== covers: the student picks the colour of the notebook ===== */
+.cover{position:relative;background-image:var(--pat,repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 6px)),linear-gradient(160deg,var(--cover),var(--cover2))}
+:root[data-cov=galaxie]{--cover:light-dark(#3b2a8c,#1d1450);--cover2:light-dark(#140d3d,#080520);--btn:light-dark(#5238b8,#7c67f2);--pat:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 70px 12px,#ffe14d,transparent),radial-gradient(1.5px 1.5px at 110px 60px,#c3a6ff,transparent),radial-gradient(1px 1px at 150px 24px,#fff,transparent),radial-gradient(2px 2px at 45px 78px,#7cc7ff,transparent);--pats:170px 96px}
+:root[data-cov=ocean]{--cover:light-dark(#0b7285,#0a4c5a);--cover2:light-dark(#08506b,#062c40);--btn:light-dark(#0b6b7e,#1f93aa);--pat:radial-gradient(circle at 50% 0,transparent 13px,rgba(255,255,255,.09) 14px 15.5px,transparent 16.5px);--pats:32px 18px}
+:root[data-cov=foret]{--cover:light-dark(#2b6b3f,#1c4a2b);--cover2:light-dark(#174a2a,#0c2a17);--btn:light-dark(#2b6b3f,#3a8a53);--pat:radial-gradient(ellipse 5px 11px at 12px 14px,rgba(255,255,255,.08) 60%,transparent 62%),radial-gradient(ellipse 11px 5px at 34px 32px,rgba(255,255,255,.07) 60%,transparent 62%);--pats:46px 46px}
+:root[data-cov=sakura]{--cover:light-dark(#c2366f,#7d2048);--cover2:light-dark(#8e2358,#4a1230);--btn:light-dark(#b82e66,#d14d85);--pat:radial-gradient(circle at 12px 12px,rgba(255,214,232,.28) 4px,transparent 5px),radial-gradient(circle at 18px 15px,rgba(255,214,232,.2) 4px,transparent 5px),radial-gradient(circle at 52px 40px,rgba(255,214,232,.22) 5px,transparent 6px);--pats:74px 60px}
+:root[data-cov=soleil]{--cover:light-dark(#d9480f,#8f3410);--cover2:light-dark(#8c2766,#4a1338);--btn:light-dark(#b93c0b,#d65a28);--pat:radial-gradient(circle at 85% 120%,rgba(255,225,77,.5),transparent 45%);--pats:auto}
+:root[data-cov=manga]{--cover:light-dark(#1d1d22,#101014);--cover2:light-dark(#3b3b44,#26262e);--btn:light-dark(#2a2a33,#6a6d86);--pat:radial-gradient(circle,rgba(255,255,255,.13) 1.6px,transparent 2px);--pats:9px 9px}
+:root[data-cov=lave]{--cover:light-dark(#a61e1e,#6e1414);--cover2:light-dark(#3d0909,#1c0404);--btn:light-dark(#a61e1e,#d14545);--pat:radial-gradient(ellipse at 12% 110%,rgba(255,150,40,.55),transparent 40%),radial-gradient(ellipse at 70% 115%,rgba(255,200,60,.45),transparent 38%);--pats:auto}
+:root[data-cov=bonbon]{--cover:light-dark(#7a35c9,#4b2180);--cover2:light-dark(#c2357f,#7a1f50);--btn:light-dark(#7a35c9,#9a5be0);--pat:repeating-linear-gradient(45deg,rgba(255,255,255,.09) 0 14px,transparent 14px 28px);--pats:auto}
+:root[data-cov=blocs]{--cover:light-dark(#79553a,#553a27);--cover2:light-dark(#5f4029,#3b2718);--btn:light-dark(#3f7d2a,#4f9436);--pat:linear-gradient(rgba(0,0,0,.14) 8px,transparent 0),linear-gradient(rgba(255,255,255,.07) 8px,transparent 0),linear-gradient(rgba(0,0,0,.1) 8px,transparent 0),linear-gradient(rgba(255,255,255,.05) 8px,transparent 0);--pats:48px 40px}
+:root[data-cov=blocs] .cover{background-image:conic-gradient(at 8px 8px,transparent 75%,rgba(0,0,0,.22) 0),conic-gradient(at 16px 8px,transparent 75%,rgba(0,0,0,.14) 0),conic-gradient(at 8px 8px,transparent 75%,rgba(255,255,255,.1) 0),conic-gradient(at 16px 8px,transparent 75%,rgba(255,255,255,.06) 0),conic-gradient(at 8px 16px,transparent 75%,rgba(0,0,0,.12) 0),linear-gradient(var(--cover),var(--cover2));background-size:56px 64px,96px 72px,72px 56px,120px 88px,104px 80px,100% 100%;background-position:8px 24px,40px 48px,24px 40px,64px 16px,80px 56px,0 0;background-repeat:repeat;border-top:16px solid light-dark(#5d9c3a,#4a7d2e)}
+:root[data-cov=blocs] .cover::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:repeating-linear-gradient(90deg,light-dark(#5d9c3a,#4a7d2e) 0 16px,transparent 16px 32px,light-dark(#5d9c3a,#4a7d2e) 32px 40px,transparent 40px 64px);pointer-events:none}
+:root:not([data-cov=blocs]) .cover{background-size:var(--pats,auto),auto}
+.covs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.covs button{border:2px solid var(--edge);border-radius:12px;padding:0;overflow:hidden;background:var(--bg);color:var(--ink);cursor:pointer;font-weight:800;font-size:13px;display:grid}
+.covs button i{height:38px;display:block}
+.covs button span{padding:6px 4px}
+.covs button[aria-pressed=true]{border-color:var(--btn);box-shadow:inset 0 0 0 1.5px var(--btn)}
+/* ===== stickers ===== */
+.px{display:block;image-rendering:pixelated;shape-rendering:crispEdges}
+#label{position:relative}
+.lab-s{position:absolute;right:16px;top:50%;width:46px;height:46px;transform:translateY(-50%) rotate(6deg)}
+.lab-n,.lab-c{padding-right:50px}
+.stks{display:flex;flex-wrap:wrap;gap:8px}
+.stks button{width:52px;height:52px;padding:8px;border-radius:12px;border:2px solid var(--edge);background:var(--bg);cursor:pointer}
+.stks button[aria-pressed=true]{border-color:var(--btn);box-shadow:inset 0 0 0 1.5px var(--btn)}
+/* ===== tabs: icons, and a bottom bar on phones ===== */
+.tabs a{display:flex;align-items:center;gap:7px;padding:10px 12px 12px;font-size:15px;transition:transform .15s}
+.tabs a:hover{transform:translateY(-2px)}
+.ti{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs .sm{display:none}
+@media (min-width:861px){.tabs{gap:4px;overflow-y:hidden;padding-top:2px}.tabs a{padding:10px 9px 12px;font-size:14.5px;gap:6px}.tabs .ti{width:16px;height:16px}}
+@media (min-width:861px) and (max-width:1279px){.tabs .ti{display:none}}
+@media (min-width:861px) and (max-width:1080px){.tabs .lg{display:none}.tabs .sm{display:inline}}
+@media (max-width:860px){
+.tabs{justify-content:safe center;position:fixed;left:0;right:0;bottom:0;z-index:15;margin:0;max-width:none;gap:2px;padding:5px 6px calc(5px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:1px solid var(--edge);box-shadow:0 -4px 16px rgba(10,14,40,.18)}
+.tabs a{position:relative;display:grid;justify-items:center;gap:2px;min-width:66px;padding:6px 6px 5px;border-radius:12px;border-top:0;background:none;color:var(--soft);font-size:12px}
+.tabs a:hover{transform:none;background:none}
+.tabs a[aria-current=page]{background:color-mix(in srgb,var(--btn) 16%,transparent);color:light-dark(var(--btn),#fff)}
+.tabs .ti{width:22px;height:22px}.tabs .lg{display:none}.tabs .sm{display:inline}
+.tabs .tabn{position:absolute;top:0;right:8px;margin:0}
+.cover{padding-bottom:18px}body{padding-bottom:78px}#toast{bottom:92px}
+}
+/* ===== home: greeting + tiles ===== */
+.hello{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.hello h2{font-size:clamp(24px,3vw,32px);margin:0}
+.hello p{color:var(--soft)}
+.lvl{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--edge);border-radius:16px;padding:8px 16px 8px 10px;box-shadow:0 2px 0 var(--edge);min-width:230px}
+.lvl .px{width:40px;height:40px}
+.lvl div{flex:1;display:grid;gap:4px}
+.lvl b{line-height:1.1}.lvl span{font-size:13px;color:var(--soft);font-weight:700}
+.xpb{height:9px;border-radius:9px;background:var(--line);overflow:hidden}
+.xpb i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ffb066,#ffe14d);transition:width .5s}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.tile{display:grid;gap:2px;align-content:start;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--edge);border-radius:16px;padding:14px 16px;box-shadow:0 2px 0 var(--edge);border-left:6px solid var(--c,var(--btn));transition:transform .15s}
+a.tile:hover,.lvl:hover{transform:translateY(-2px)}
+.tile span{font-size:13px;color:var(--soft);font-weight:700}
+.tile b{font:700 22px/1.15 var(--hfont,"Baloo 2",Nunito,sans-serif);overflow-wrap:anywhere}
+@media (max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.tile{padding:12px}.tile b{font-size:18px}.lvl{width:100%}}
+/* ===== agenda ===== */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal .dw{font-size:13px;font-weight:800;color:var(--soft);text-align:center;padding:4px 0}
+.cd{min-height:78px;border:1.5px solid var(--edge);border-radius:12px;background:var(--bg);color:var(--ink);padding:6px;display:grid;align-content:start;justify-items:start;gap:3px;cursor:pointer;text-align:left;overflow:hidden}
+.cd:hover{border-color:var(--btn)}
+.cd b{font-size:15px;line-height:1}
+.cd.out{opacity:.35}
+.cd.hol{background:light-dark(#fff3c4,#33285f)}
+.cd.today b{background:var(--btn);color:#fff;border-radius:99px;min-width:26px;height:26px;display:grid;place-items:center;margin:-3px}
+.cd[aria-pressed=true]{border-color:var(--btn);box-shadow:inset 0 0 0 1.5px var(--btn)}
+.cd i{font-style:normal;font-size:12px;font-weight:800;line-height:1.35;max-width:100%;padding:1px 6px;border-radius:6px;background:color-mix(in srgb,var(--c) 45%,var(--paper));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cd i.ctl{box-shadow:inset 0 0 0 1.5px var(--red)}
+.cd i.dn{opacity:.5;text-decoration:line-through}
+.calh{display:flex;gap:8px;align-items:center}
+.calh b{font:700 20px/1 var(--hfont,"Baloo 2",sans-serif);min-width:9em;text-align:center}
+.calh b::first-letter{text-transform:uppercase}
+.evr{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+@media (max-width:700px){.cd{min-height:54px;padding:4px}.cd i{font-size:0;padding:0;width:8px;height:8px;border-radius:50%;background:var(--c)}.calh{width:100%;justify-content:space-between}.calh b{min-width:0;font-size:18px}}
+/* ===== quiz ===== */
+.qz{display:grid;gap:14px;min-height:300px;align-content:start}
+.qz-top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:800;color:var(--soft)}
+.qz-q{font:700 24px/1.25 var(--hfont,"Baloo 2",Nunito,sans-serif);text-align:center;padding:18px 8px}
+.qz-o{display:grid;gap:8px}
+.qz-o button{min-height:50px;text-align:left;padding:10px 16px;border-radius:14px;border:2px solid var(--edge);background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer}
+.qz-o button:not(:disabled):hover{border-color:var(--btn)}
+.qz-o button.good{border-color:#2f9e44;background:color-mix(in srgb,#2f9e44 22%,var(--paper))}
+.qz-o button.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 18%,var(--paper))}
+.qz-r{background:var(--panel);border-radius:14px;padding:14px 16px;font-size:18px;text-align:center;font-weight:700}
+.qz-end{text-align:center;display:grid;gap:10px;justify-items:center}
+.qz-end .px{width:84px;height:84px}
+.qz-end b.n{font:var(--nw,700) calc(70px*var(--ns,1))/1 var(--nfont,Caveat,cursive);color:var(--red)}
+.qcard{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:20px;background:linear-gradient(120deg,color-mix(in srgb,var(--btn) 22%,var(--paper)),var(--paper))}
+.qcard select{width:auto;min-width:200px;flex:1 1 200px}
+/* ===== tools ===== */
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+@media (max-width:860px){.tools{grid-template-columns:minmax(0,1fr)}}
+.pomo{position:relative;width:min(230px,70vw);aspect-ratio:1;margin:0 auto;display:grid;place-items:center}
+.pomo svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.pomo circle{fill:none;stroke-width:9;stroke:var(--line)}
+.pomo circle+circle{stroke:var(--btn);stroke-linecap:round;transition:stroke-dashoffset .4s linear}
+.pomo.brk circle+circle{stroke:#2f9e44}
+.pomo b{font:700 48px/1 var(--hfont,"Baloo 2",sans-serif);font-variant-numeric:tabular-nums}
+.pomo span{display:block;text-align:center;font-size:14px;color:var(--soft);font-weight:700}
+.row.c{justify-content:center}
+.bres{text-align:center;background:var(--panel);border-radius:14px;padding:14px}
+.bres b{display:block;font:var(--nw,700) calc(52px*var(--ns,1))/1.05 var(--nfont,Caveat,cursive);color:var(--red)}
+.tab-q{font:700 44px/1.1 var(--hfont,"Baloo 2",sans-serif);text-align:center}
+/* ===== rewards ===== */
+.rw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px;align-items:start}
+@media (max-width:860px){.rw{grid-template-columns:minmax(0,1fr)}}
+.rw-me{text-align:center;display:grid;gap:10px;justify-items:center}
+.rw-me .px{width:110px;height:110px}
+.rw-me .xpb{width:100%;height:14px}
+.bads{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.bad{display:grid;justify-items:center;gap:4px;text-align:center;padding:14px 8px;border-radius:16px;background:var(--panel);border:1.5px solid var(--edge)}
+.bad .px{width:44px;height:44px}
+.bad b{font-size:14px;line-height:1.2}.bad span{font-size:13px;color:var(--soft);line-height:1.3}
+.bad.no .px{filter:grayscale(1);opacity:.35}
+.bad.no b{color:var(--soft)}
+.wk{display:flex;gap:6px;justify-content:center}
+.wk i{font-style:normal;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--line);font-size:13px;font-weight:800;color:var(--soft)}
+.wk i.on{background:#ffb066;color:#16205a}
+/* ===== chart ===== */
+.evo{position:relative;height:230px;margin-top:8px}
+.evo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.evo text{font:700 13px var(--font,Nunito,sans-serif);fill:var(--soft)}
+.evo .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;border-radius:8px;padding:4px 8px;white-space:nowrap;transform:translate(-50%,-130%)}
+/* ===== celebration ===== */
+.cf{position:fixed;top:-14px;width:10px;height:14px;z-index:40;pointer-events:none;animation:cf var(--d) cubic-bezier(.2,.6,.5,1) forwards}
+@keyframes cf{to{transform:translate(var(--x),105vh) rotate(var(--r));opacity:.2}}
+.view:not([hidden])>*{animation:in .28s ease-out both}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.hw{transition:opacity .25s}
+.bag-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}.bag-h h2{margin:0}
+.bag{display:flex;flex-wrap:wrap;gap:8px}
+.bag button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px 8px 10px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--c) 60%,var(--edge));background:var(--bg);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+.bag svg{width:22px;height:22px;padding:2px;flex:none;border-radius:7px;border:2px solid var(--edge);fill:none;stroke:transparent;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.bag button[aria-pressed=true]{background:color-mix(in srgb,var(--c) 38%,var(--paper))}
+.bag button[aria-pressed=true] svg{background:var(--c);border-color:var(--c);stroke:#10142e}
+#snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#snow i{position:absolute;top:-8px;border-radius:50%;background:#fff;animation:snow var(--d) linear var(--w) infinite}
+@keyframes snow{to{transform:translate(var(--x),340px)}}
+@media print{#snow{display:none}}
+@media (prefers-reduced-motion:reduce){#snow{display:none}}
+@media (prefers-reduced-motion:reduce){.view:not([hidden])>*,.cf{animation:none}.cf{display:none}.tabs a,.tile,.lvl{transition:none}}
 </style>
 </head>
 <body>
-<header class="cover">
+<header class="cover"><div id="snow" hidden aria-hidden="true"></div>
   <div class="cov-in">
-    <button class="label" id="label" type="button" aria-label="Modifier mon prénom et ma classe"><span class="lab-k" id="labK">Carnet de</span><span class="lab-n" id="labN">Mon carnet</span><span class="lab-c" id="labC"></span></button>
+    <button class="label" id="label" type="button" aria-label="Modifier mon prénom et ma classe"><span class="lab-k" id="labK">Carnet de</span><span class="lab-n" id="labN">Mon carnet</span><span class="lab-c" id="labC"></span><span class="lab-s" id="labS"></span></button>
     <div class="cov-r"><div class="today" id="todayTxt"></div><div class="sync" id="sync">Enregistré sur cet appareil</div>
       <div class="cov-tools">
         <button class="ib txt" id="edBtn" type="button" data-act="edMain" title="Importer depuis École Directe"><span class="dot" aria-hidden="true"></span><span id="edLbl">École Directe</span></button>
@@ -279,13 +425,16 @@ footer p{max-width:1180px;margin:0 auto;font-size:14px;color:var(--soft)}
     </div>
   </div>
   <nav class="tabs" aria-label="Sections">
-    <a href="#accueil" data-v="accueil" style="--tc:#ffe14d">Aujourd’hui</a>
-    <a href="#edt" data-v="edt" style="--tc:#7cc7ff">Emploi du temps</a>
-    <a href="#notes" data-v="notes" style="--tc:#ff8fb1">Notes</a>
-    <a href="#devoirs" data-v="devoirs" style="--tc:#7ee0a1">Devoirs</a>
-    <a href="#messages" data-v="messages" style="--tc:#f7a8e0">Messages<span class="tabn" id="msgN" hidden></span></a>
-    <a href="#fiches" data-v="fiches" style="--tc:#ffb066">Fiches de révision</a>
-    <a href="#reglages" data-v="reglages" style="--tc:#c3a6ff">Réglages</a>
+    <a href="#accueil" data-v="accueil" style="--tc:#ffe14d"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span class="lg">Aujourd’hui</span><span class="sm">Accueil</span></a>
+    <a href="#edt" data-v="edt" style="--tc:#7cc7ff"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"/></svg><span class="lg">Emploi du temps</span><span class="sm">Cours</span></a>
+    <a href="#notes" data-v="notes" style="--tc:#ff8fb1"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span class="lg">Notes</span><span class="sm">Notes</span></a>
+    <a href="#devoirs" data-v="devoirs" style="--tc:#7ee0a1"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 12l3 3 5-6"/></svg><span class="lg">Devoirs</span><span class="sm">Devoirs</span></a>
+    <a href="#agenda" data-v="agenda" style="--tc:#5fe0d6"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span class="lg">Agenda</span><span class="sm">Agenda</span></a>
+    <a href="#messages" data-v="messages" style="--tc:#f7a8e0"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v13H3zM3 7l9 7 9-7"/></svg><span class="lg">Messages</span><span class="sm">Messages</span><span class="tabn" id="msgN" hidden></span></a>
+    <a href="#fiches" data-v="fiches" style="--tc:#ffb066"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-2-5-2-8-2v15c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v15"/></svg><span class="lg">Réviser</span><span class="sm">Réviser</span></a>
+    <a href="#outils" data-v="outils" style="--tc:#d4e157"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 9v4l3 2M9 2h6"/></svg><span class="lg">Outils</span><span class="sm">Outils</span></a>
+    <a href="#recompenses" data-v="recompenses" style="--tc:#ffe14d"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 5H4v2a4 4 0 0 0 4 3M16 5h4v2a4 4 0 0 1-4 3M12 13v4M8 20h8M10 17h4"/></svg><span class="lg">Récompenses</span><span class="sm">Badges</span></a>
+    <a href="#reglages" data-v="reglages" style="--tc:#c3a6ff"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"/></svg><span class="lg">Réglages</span><span class="sm">Réglages</span></a>
   </nav>
 </header>
 
@@ -304,6 +453,8 @@ footer p{max-width:1180px;margin:0 auto;font-size:14px;color:var(--soft)}
   </div>
 
   <section class="view" id="v-accueil">
+    <div class="hello"><div><h2 id="hlT">Bonjour !</h2><p id="hlS"></p></div><a class="lvl" id="lvl" href="#recompenses" aria-label="Mes récompenses"></a></div>
+    <div class="tiles" id="tiles"></div>
     <div class="home">
       <div class="card">
         <div class="day-h"><h1 id="dayTitle">Aujourd’hui</h1><span class="muted" id="daySub"></span></div>
@@ -316,6 +467,7 @@ footer p{max-width:1180px;margin:0 auto;font-size:14px;color:var(--soft)}
           <p class="muted" id="avgSub"></p>
         </div>
         <div class="card"><h2>À faire bientôt</h2><ul class="mini" id="homeTodo"></ul><a href="#devoirs">Voir tous les devoirs</a></div>
+        <div class="card" id="bagCard" hidden><div class="bag-h"><h2 id="bagT">Mon sac</h2><span class="muted" id="bagN"></span></div><div class="bag" id="bag" role="group" aria-labelledby="bagT"></div></div>
         <div class="card"><h2>Dernières notes</h2><ul class="mini" id="homeNotes"></ul><a href="#notes">Voir toutes les notes</a></div>
       </aside>
     </div>
@@ -343,7 +495,8 @@ footer p{max-width:1180px;margin:0 auto;font-size:14px;color:var(--soft)}
     <div class="seg per" id="perSeg" role="group" aria-label="Période"></div>
     <p class="muted" id="perInfo" style="margin:-6px 0 14px"></p>
     <div class="two">
-      <div class="card"><div id="subjAvgs"></div><p class="muted" id="noGrade"></p></div>
+      <div class="side"><div class="card"><div id="subjAvgs"></div><p class="muted" id="noGrade"></p></div>
+      <div class="card" id="evoBox" hidden><h2 id="evoT">Ta moyenne</h2><p class="muted">Calculée avec tes notes, au fil du temps.</p><div class="evo" id="evo"><svg role="img"></svg><div class="tip" id="evoTip" hidden></div></div></div></div>
       <div class="side sticky">
       <form class="card form" id="fNote" novalidate>
         <h2 id="fNoteT">Ajouter une note</h2>
@@ -402,7 +555,8 @@ footer p{max-width:1180px;margin:0 auto;font-size:14px;color:var(--soft)}
   </section>
 
   <section class="view" id="v-fiches" hidden>
-    <div class="vh"><h1>Fiches de révision</h1><p>Colle ton cours : il est découpé en fiches avec l’essentiel, le vocabulaire et des questions pour te tester.</p></div>
+    <div class="vh"><h1>Réviser</h1><p>Colle ton cours : il est découpé en fiches avec l’essentiel, le vocabulaire et des questions pour te tester.</p></div>
+    <div class="card qcard"><div><h2>Quiz</h2><p class="muted" id="qInfo"></p></div><select id="qSel" aria-label="Fiches à réviser"></select><button class="btn" type="button" id="qGo">Lancer le quiz</button></div>
     <div class="fi">
       <form class="card form" id="fGen" novalidate>
         <label class="f" for="cours">Mon cours</label>
@@ -426,6 +580,42 @@ footer p{max-width:1180px;margin:0 auto;font-size:14px;color:var(--soft)}
     <div id="setView"></div>
   </section>
 
+  <section class="view" id="v-agenda" hidden>
+    <div class="vh"><h1>Agenda</h1><div class="calh"><button class="btn ghost" type="button" data-cal="-1" aria-label="Mois précédent">‹</button><b id="calT"></b><button class="btn ghost" type="button" data-cal="1" aria-label="Mois suivant">›</button><button class="btn ghost" type="button" data-cal="0">Aujourd’hui</button></div></div>
+    <div class="two"><div class="card"><div class="cal" id="cal"></div></div><div class="card sticky" id="calD"></div></div>
+  </section>
+
+  <section class="view" id="v-outils" hidden>
+    <div class="vh"><h1>Outils</h1></div>
+    <div class="tools">
+      <div class="card form"><h2>Concentration</h2>
+        <div class="seg" id="pmSeg" role="group" aria-label="Durée"><button type="button" data-min="15">15 min</button><button type="button" data-min="25">25 min</button><button type="button" data-min="45">45 min</button></div>
+        <div class="pomo" id="pomo"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle id="pmRing" cx="60" cy="60" r="54" stroke-dasharray="339.3"/></svg><div><b id="pmT" role="timer">25:00</b><span id="pmS"></span></div></div>
+        <div class="row c"><button class="btn" type="button" id="pmGo">Démarrer</button><button class="btn ghost" type="button" id="pmRe">Recommencer</button></div>
+        <p class="muted" id="pmInfo" style="text-align:center"></p>
+      </div>
+      <form class="card form" id="fBr" novalidate><h2>Simulateur du brevet</h2>
+        <p class="muted">Mets tes notes sur 20, vraies ou imaginées. Règles de 2027 : 40 % de contrôle continu, 60 % d’épreuves.</p>
+        <div class="fg"><label class="f">Contrôle continu<input id="br_cc" type="number" inputmode="decimal" min="0" max="20" step="0.25"></label><label class="f">Français<input id="br_fr" type="number" inputmode="decimal" min="0" max="20" step="0.25"></label><label class="f">Maths<input id="br_ma" type="number" inputmode="decimal" min="0" max="20" step="0.25"></label><label class="f">Histoire-géo<input id="br_hg" type="number" inputmode="decimal" min="0" max="20" step="0.25"></label><label class="f">EMC<input id="br_em" type="number" inputmode="decimal" min="0" max="20" step="0.25"></label><label class="f">Sciences<input id="br_sc" type="number" inputmode="decimal" min="0" max="20" step="0.25"></label><label class="f">Oral<input id="br_or" type="number" inputmode="decimal" min="0" max="20" step="0.25"></label></div>
+        <div class="row"><button class="btn ghost" type="button" id="brMoy">Prendre ma moyenne de l’année</button></div>
+        <div class="bres" id="brR" aria-live="polite"></div>
+        <p class="muted">C’est une estimation, sans les points bonus des options.</p>
+      </form>
+      <div class="card form"><h2>Tables de multiplication</h2>
+        <p class="tab-q" id="tbQ">7 × 8</p>
+        <form class="row c" id="tbF" hidden><input id="tbA" type="number" inputmode="numeric" aria-label="Ta réponse" style="width:130px;text-align:center"><button class="btn" type="submit">OK</button></form>
+        <div class="row c"><button class="btn" type="button" id="tbGo">Jouer</button></div>
+        <p class="muted" id="tbS" style="text-align:center"></p>
+      </div>
+      <div class="card form"><h2>Bloc-notes</h2><textarea id="memo" maxlength="8000" placeholder="Écris ce que tu veux : idées, listes, trucs à ne pas oublier…" aria-label="Bloc-notes"></textarea><p class="muted">Enregistré tout seul.</p></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-recompenses" hidden>
+    <div class="vh"><h1>Récompenses</h1><p>Tu gagnes des points en travaillant : un devoir fait (10), un quiz (2 par bonne réponse), une séance de concentration (jusqu’à 27), une visite par jour (5). Tes notes ne comptent pas.</p></div>
+    <div class="rw"><div class="card rw-me" id="rwMe"></div><div class="card"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="margin:0">Badges</h2><span class="muted" id="badN"></span></div><div class="bads" id="bads"></div></div></div>
+  </section>
+
   <section class="view" id="v-reglages" hidden>
     <div class="vh"><h1>Réglages</h1></div>
     <div class="rg">
@@ -434,6 +624,7 @@ footer p{max-width:1180px;margin:0 auto;font-size:14px;color:var(--soft)}
         <label class="f">Prénom<input id="meName" type="text" maxlength="30" autocomplete="given-name"></label>
         <label class="f">Classe<input id="meCls" type="text" maxlength="12" placeholder="ex. 4e B"></label>
         <label class="f">Collège<input id="meSchool" type="text" maxlength="60" placeholder="ex. Collège Jean Moulin"></label>
+        <label class="f">Zone de vacances<select id="meZone"><option value="">Je ne sais pas</option><option value="A">Zone A : Besançon, Bordeaux, Clermont, Dijon, Grenoble, Limoges, Lyon, Poitiers</option><option value="B">Zone B : Aix-Marseille, Amiens, Lille, Nancy-Metz, Nantes, Nice, Normandie, Orléans-Tours, Reims, Rennes, Strasbourg</option><option value="C">Zone C : Créteil, Montpellier, Paris, Toulouse, Versailles</option></select></label>
       </form>
       <div class="card">
         <h2>Mes matières</h2>
@@ -445,6 +636,11 @@ footer p{max-width:1180px;margin:0 auto;font-size:14px;color:var(--soft)}
         <h2>Apparence</h2>
         <div class="seg" id="themeSeg" role="group" aria-label="Thème"><button type="button" data-mode="">Automatique</button><button type="button" data-mode="light">Clair</button><button type="button" data-mode="dark">Sombre</button></div>
         <p class="muted">« Automatique » suit le réglage de ton téléphone ou de ton ordi.</p>
+        <label class="tg"><input type="checkbox" class="ck" id="neige"> Neige sur la couverture en hiver</label>
+        <h3 style="margin-top:8px">Couverture du carnet</h3>
+        <div class="covs" id="covs" role="group" aria-label="Couverture"></div>
+        <h3 style="margin-top:8px">Autocollant</h3>
+        <div class="stks" id="stks" role="group" aria-label="Autocollant"></div>
         <h3 style="margin-top:8px">Police d’écriture</h3>
         <div class="seg" id="fontSeg" role="group" aria-label="Que veux-tu changer ?"><button type="button" data-ft="font">Tout</button><button type="button" data-ft="nfont">Notes, moyennes, prénom</button></div>
         <div class="fonts" id="fontList" role="group" aria-label="Police d’écriture"></div>
@@ -492,6 +688,6 @@ footer p{max-width:1180px;margin:0 auto;font-size:14px;color:var(--soft)}
 <div id="toast" role="status"></div>
 <div id="modal" hidden></div>
 
-<script src="app.js?v=131d4f15b7"></script>
+<script src="app.js?v=5556ade3fe"></script>
 </body>
 </html>
